@@ -1,0 +1,256 @@
+query Q($allSequenceReads: [SequenceReadsInput]!, $includeGenes: [EnumGene!]!, $algorithms: [ASIAlgorithm!], $customAlgorithms: [CustomASIAlgorithm!]) {
+  __typename
+  currentVersion {
+    text
+    publishDate
+  }
+  currentProgramVersion {
+    text
+    publishDate
+  }
+  sequenceReadsAnalysis(sequenceReads: $allSequenceReads) {
+    name
+    ...ReportBySequenceReads
+  }
+  ...ReportBySequenceReadsRoot
+}
+
+fragment ReportBySequenceReadsRoot on Root {
+  currentVersion {
+    display
+  }
+  mutationPrevalenceSubtypes {
+    name
+    stats(includeGenes: $includeGenes) {
+      gene {
+        name
+      }
+      totalNaive
+      totalTreated
+    }
+  }
+}
+
+fragment ReportBySequenceReads on SequenceReadsAnalysis {
+  name
+  strain {
+    display
+  }
+  readDepthStats {
+    median: percentile(p: 50)
+    p95: percentile(p: 95)
+  }
+  availableGenes {
+    name
+  }
+  bestMatchingSubtype {
+    display
+    referenceAccession
+  }
+  cutoffKeyPoints {
+    mixtureRate
+    minPrevalence
+    isAboveMixtureRateThreshold
+    isBelowMinPrevalenceThreshold
+  }
+  subtypes(first: 10) {
+    displayWithoutDistance
+    subtype {
+      displayName
+    }
+    distancePcnt
+    referenceAccession
+    referenceCountry
+    referenceYear
+  }
+  validationResults(includeGenes: $includeGenes) {
+    level
+    message
+  }
+  mutationPrevalences(includeGenes: $includeGenes) {
+    boundMutation {
+      gene {
+        name
+      }
+      text
+      position
+      reference
+      triplet
+    }
+    matched {
+      AA
+      subtypes {
+        subtype {
+          name
+        }
+        percentageNaive
+        percentageTreated
+      }
+    }
+    others {
+      AA
+      subtypes {
+        subtype {
+          name
+        }
+        percentageNaive
+        percentageTreated
+      }
+    }
+  }
+  algorithmComparison(
+    algorithms: $algorithms
+    customAlgorithms: $customAlgorithms
+  ) {
+    drugClass {
+      name
+    }
+    drugScores {
+      drug {
+        name
+        displayAbbr
+      }
+      algorithm
+      SIR
+      interpretation
+      explanation
+    }
+  }
+  drugResistance(includeGenes: $includeGenes) {
+    algorithm {
+      text
+      family
+      version
+      publishDate
+    }
+    gene {
+      name
+      drugClasses {
+        name
+        fullName
+      }
+    }
+    levels: drugScores {
+      drugClass {
+        name
+      }
+      drug {
+        name
+        displayAbbr
+        fullName
+      }
+      text
+    }
+    mutationsByTypes {
+      drugClass {
+        name
+      }
+      mutationType
+      mutations {
+        text
+        AAs
+        reference
+        position
+        isUnusual
+        isApobecMutation
+        isApobecDRM
+        isDRM
+        DRMDrugClass {
+          name
+          fullName
+        }
+        isUnsequenced
+        totalReads
+        allAAReads {
+          aminoAcid
+          numReads
+          percent
+        }
+      }
+    }
+    commentsByTypes {
+      commentType
+      comments {
+        name
+        text
+        highlightText
+        boundMutation {
+          position
+          text
+        }
+      }
+    }
+    drugScores {
+      drugClass {
+        name
+      }
+      drug {
+        name
+        displayAbbr
+      }
+      score
+      level
+      text
+      SIR
+      partialScores {
+        mutations {
+          text
+        }
+        score
+      }
+    }
+  }
+  mixtureRate
+  maxMixtureRate
+  actualMinPrevalence
+  minPrevalence
+  minCodonReads
+  minPositionReads
+  assembledConsensus
+  allGeneSequenceReads(includeGenes: $includeGenes) {
+    firstAA
+    lastAA
+    gene {
+      name
+      length
+    }
+    mutations {
+      text
+      AAs
+      unusualAAs
+      reference
+      position
+      primaryType
+      isApobecMutation
+      hasStop
+      isUnsequenced
+      isUnusual
+      isAmbiguous
+      isDRM
+      DRMDrugClass {
+        name
+        fullName
+      }
+      totalReads
+      triplet
+      allAAReads {
+        aminoAcid
+        numReads
+        percent
+      }
+    }
+    readDepthStats {
+      median: percentile(p: 50)
+    }
+    sdrms: mutations(filterOptions: [SDRM]) {
+      text
+    }
+    unsequencedRegions {
+      size
+      regions {
+        posStart
+        posEnd
+      }
+    }
+  }
+}

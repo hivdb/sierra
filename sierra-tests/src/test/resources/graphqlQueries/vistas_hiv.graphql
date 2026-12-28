@@ -1,0 +1,98 @@
+
+    query align($sequences: [UnalignedSequenceInput]!, $geneNames: [EnumGene]) {
+        viewer {
+            currentVersion {
+                text,
+                publishDate
+                },
+            sequenceAnalysis(sequences: $sequences) {
+                inputSequence {
+                    header
+                    SHA512
+                    sequence
+                }
+                bestMatchingSubtype {
+                    displayWithoutDistance
+                }
+                strain {
+                    name
+                    display
+                }
+                validationResults {
+                    level
+                    message
+                }
+                drugResistance(includeGenes: $geneNames) {
+                    gene {
+                      name,
+                      refSequence,
+                      length,
+                      drugClasses { name },
+                      mutationTypes
+                    },
+                    mutationsByTypes {
+                        mutationType,
+                        mutations {
+                          reference,
+                          position,
+                          AAs,
+                          triplet,
+                          insertedNAs,
+                          isInsertion,
+                          isDeletion,
+                          isIndel,
+                          isAmbiguous,
+                          isApobecMutation,
+                          isApobecDRM,
+                          hasStop,
+                          isUnusual,
+                          text,
+                          shortText
+                        }
+                    }
+                }
+                alignedGeneSequences(includeGenes: $geneNames) {
+                    gene {
+                        name
+                        length
+                    },
+                    firstAA,
+                    lastAA,
+                    firstNA,
+                    lastNA,
+                    alignedNAs,
+                    frameShifts {
+                        position
+                        isInsertion
+                        isDeletion
+                        size
+                        NAs
+                        text
+                    },
+                    mutations {
+                        position
+                        AAs
+                        isInsertion
+                        isDeletion
+                        insertedNAs
+                        isUnusual
+                        isSDRM
+                        isDRM
+                        primaryType
+                        hasStop
+                        shortText
+                        isApobecMutation
+                        isAmbiguous
+                    },
+                    # adjustedAlignedNAs, does not contain insertion
+                    # adjustedAlignedAAs,
+                    prettyPairwise {
+                        positionLine,
+                        refAALine,
+                        alignedNAsLine,
+                        mutationLine
+                    },
+                }
+            }
+        }
+    }
