@@ -1,0 +1,62 @@
+query sierrapy($sequences: [UnalignedSequenceInput]!) { sequenceAnalysis(sequences: $sequences) { ...F0 } } fragment F0 on SequenceAnalysis { inputSequence {
+    header,
+    SHA512
+},
+strain { name },
+subtypeText,
+validationResults(includeGenes: [CA, PR, RT, IN]) {
+    level,
+    message
+},
+alignedGeneSequences(includeGenes: [CA, PR, RT, IN]) {
+    firstAA, lastAA,
+    gene { name, length },
+    mutations {
+        consensus,
+        position,
+        AAs,
+        isInsertion,
+        isDeletion,
+        isApobecMutation,
+        isApobecDRM,
+        isUnusual,
+        isSDRM,
+        hasStop,
+        primaryType,
+        text
+    },
+    SDRMs:mutations(filterOptions:[SDRM]) {
+        text
+    },
+    alignedNAs,
+    alignedAAs,
+    prettyPairwise {
+        positionLine,
+        refAALine,
+        alignedNAsLine,
+        mutationLine
+    }
+},
+drugResistance {
+    version { text, publishDate },
+    gene { name },
+    drugScores {
+        drugClass { name },
+        drug {
+            name,
+            displayAbbr
+        },
+        score,
+        level,
+        partialScores {
+            mutations {
+                text,
+                primaryType,
+                comments { triggeredAAs, type, text }
+            },
+            score
+        },
+        text
+    }
+}
+ }

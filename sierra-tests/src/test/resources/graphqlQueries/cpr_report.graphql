@@ -1,0 +1,57 @@
+query Q($sequences: [UnalignedSequenceInput]!) {
+  __typename
+  currentVersion {
+    text
+    publishDate
+  }
+  currentProgramVersion {
+    text
+    publishDate
+  }
+  sequenceAnalysis(sequences: $sequences) {
+    inputSequence {
+      header
+    }
+    ...CPRSequenceAnalysis
+  }
+}
+
+fragment CPRSequenceAnalysis on SequenceAnalysis {
+  inputSequence {
+    header
+    SHA512
+  }
+  validationResults(includeGenes: [PR, RT, IN]) {
+    level
+    message
+  }
+  alignedGeneSequences(includeGenes: [PR, RT, IN]) {
+    firstAA
+    lastAA
+    alignedNAs
+    gene {
+      name
+    }
+    SDRMs: mutations(filterOptions: [CUSTOMLIST], customList: ["RT:41L"]) {
+      position
+      AAs
+      isIndel
+      shortText
+      primaryType
+    }
+    mutations {
+      position
+      shortText
+      AAs
+      triplet
+      isIndel
+      hasStop
+      isApobecMutation
+      isUnusual
+    }
+    frameShifts {
+      position
+      text
+    }
+  }
+}
