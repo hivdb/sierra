@@ -1,0 +1,354 @@
+query Q($sequences: [UnalignedSequenceInput]!, $includeGenes: [EnumGene!]!, $algorithms: [ASIAlgorithm!], $customAlgorithms: [CustomASIAlgorithm!]) {
+  __typename
+  currentVersion {
+    text
+    publishDate
+  }
+  currentProgramVersion {
+    text
+    publishDate
+  }
+  sequenceAnalysis(sequences: $sequences) {
+    inputSequence {
+      header
+    }
+    ...TabularReportBySequences
+  }
+  ...TabularReportBySequences_Root
+}
+
+fragment TabularReportBySequences_Root on Root {
+  currentVersion {
+    display
+  }
+  mutationPrevalenceSubtypes {
+    name
+    stats(includeGenes: $includeGenes) {
+      gene {
+        name
+      }
+      totalNaive
+      totalTreated
+    }
+  }
+  currentVersion {
+    family
+    version
+    publishDate
+  }
+  allGenes: genes(names: $includeGenes) {
+    name
+    refSequence
+    length
+    drugClasses {
+      name
+      hasSurveilDrugResistMutations
+      hasRxSelectedMutations
+      mutationTypes
+      drugs {
+        name
+        fullName
+        displayAbbr
+      }
+    }
+  }
+}
+
+fragment TabularReportBySequences on SequenceAnalysis {
+  inputSequence {
+    header
+    MD5
+    sequence
+  }
+  bestMatchingSubtype {
+    display
+    distance
+    referenceAccession
+  }
+  availableGenes {
+    name
+  }
+  mixtureRate
+  mutations(filterOptions: [SEQUENCED_ONLY], includeGenes: $includeGenes) {
+    gene {
+      name
+    }
+    text
+  }
+  unusualMutations: mutations(
+    filterOptions: [SEQUENCED_ONLY, UNUSUAL]
+    includeGenes: $includeGenes
+  ) {
+    gene {
+      name
+    }
+    text
+  }
+  frameShifts(includeGenes: $includeGenes) {
+    gene {
+      name
+    }
+    text
+    position
+    size
+  }
+  insertions: mutations(
+    filterOptions: [SEQUENCED_ONLY, INSERTION]
+    includeGenes: $includeGenes
+  ) {
+    gene {
+      name
+    }
+    text
+    position
+  }
+  deletions: mutations(
+    filterOptions: [SEQUENCED_ONLY, DELETION]
+    includeGenes: $includeGenes
+  ) {
+    gene {
+      name
+    }
+    text
+    position
+  }
+  stopCodons: mutations(
+    filterOptions: [SEQUENCED_ONLY, STOPCODON]
+    includeGenes: $includeGenes
+  ) {
+    gene {
+      name
+    }
+    text
+    position
+  }
+  ambiguousMutations: mutations(
+    filterOptions: [SEQUENCED_ONLY, AMBIGUOUS]
+    includeGenes: $includeGenes
+  ) {
+    gene {
+      name
+    }
+    text
+    position
+  }
+  apobecMutations: mutations(
+    filterOptions: [SEQUENCED_ONLY, APOBEC]
+    includeGenes: $includeGenes
+  ) {
+    gene {
+      name
+    }
+    text
+    position
+  }
+  mutationPrevalences(includeGenes: $includeGenes) {
+    boundMutation {
+      gene {
+        name
+      }
+      text
+      position
+      reference
+      triplet
+    }
+    matched {
+      AA
+      subtypes {
+        subtype {
+          name
+        }
+        percentageNaive
+        percentageTreated
+      }
+    }
+    others {
+      AA
+      subtypes {
+        subtype {
+          name
+        }
+        percentageNaive
+        percentageTreated
+      }
+    }
+  }
+  algorithmComparison(
+    algorithms: $algorithms
+    customAlgorithms: $customAlgorithms
+  ) {
+    drugClass {
+      name
+    }
+    drugScores {
+      drug {
+        name
+        displayAbbr
+      }
+      algorithm
+      SIR
+      interpretation
+      explanation
+    }
+  }
+  drugResistance(includeGenes: $includeGenes) {
+    algorithm {
+      text
+      family
+      version
+      publishDate
+    }
+    gene {
+      name
+      drugClasses {
+        name
+        fullName
+      }
+    }
+    levels: drugScores {
+      drugClass {
+        name
+      }
+      drug {
+        name
+        displayAbbr
+        fullName
+      }
+      text
+    }
+    mutationsByTypes {
+      drugClass {
+        name
+      }
+      mutationType
+      mutations {
+        text
+        AAs
+        reference
+        position
+        isUnusual
+        isApobecMutation
+        isApobecDRM
+        isDRM
+        DRMDrugClass {
+          name
+          fullName
+        }
+        isUnsequenced
+        totalReads
+        allAAReads {
+          aminoAcid
+          numReads
+          percent
+        }
+      }
+    }
+    commentsByTypes {
+      commentType
+      comments {
+        name
+        text
+        highlightText
+        boundMutation {
+          position
+          text
+        }
+      }
+    }
+    drugScores {
+      drugClass {
+        name
+      }
+      drug {
+        name
+        displayAbbr
+      }
+      score
+      level
+      text
+      SIR
+      partialScores {
+        mutations {
+          text
+        }
+        score
+      }
+    }
+  }
+  alignedGeneSequences(includeGenes: $includeGenes) {
+    firstAA
+    lastAA
+    alignedNAs
+    alignedAAs
+    gene {
+      name
+      length
+    }
+    mutations {
+      text
+      AAs
+      unusualAAs
+      reference
+      position
+      primaryType
+      isApobecMutation
+      hasStop
+      isUnsequenced
+      isUnusual
+      isAmbiguous
+      isDRM
+      DRMDrugClass {
+        name
+        fullName
+      }
+      totalReads
+      triplet
+      allAAReads {
+        aminoAcid
+        numReads
+        percent
+      }
+    }
+    unsequencedRegions {
+      size
+      regions {
+        posStart
+        posEnd
+      }
+    }
+    gene {
+      name
+    }
+    sdrms: mutations(filterOptions: [SDRM]) {
+      text
+      SDRMDrugClass {
+        name
+      }
+    }
+    tsms: mutations(filterOptions: [TSM]) {
+      text
+      TSMDrugClass {
+        name
+      }
+    }
+    mutations {
+      text
+      reference
+      position
+      triplet
+      displayAAs
+      insertedNAs
+      primaryType
+      DRMDrugClass {
+        name
+      }
+      isInsertion
+      isDeletion
+      hasStop
+      isUnusual
+      isApobecMutation
+      isUnsequenced
+      isAmbiguous
+    }
+  }
+}
