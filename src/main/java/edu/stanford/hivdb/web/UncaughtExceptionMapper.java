@@ -21,8 +21,6 @@ package edu.stanford.hivdb.web;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 import jakarta.ws.rs.WebApplicationException;
 import jakarta.ws.rs.core.MediaType;
@@ -42,26 +40,30 @@ import edu.stanford.hivdb.utilities.Json;
 @Provider
 public class UncaughtExceptionMapper implements ExceptionMapper<Throwable> {
 
-	private static final Logger LOGGER = Logger.getLogger(UncaughtExceptionMapper.class.getName());
-
 	@Override
 	public Response toResponse(Throwable exc) {
 		if (exc instanceof WebApplicationException) {
 			return ((WebApplicationException) exc).getResponse();
 		}
 		if (exc instanceof JsonParseException) {
-			return makeResponse(Status.BAD_REQUEST, "InvalidRequest", "Request body is not a valid JSON request");
+			return makeResponse(Status.BAD_REQUEST, "InvalidRequest", "Request body is not a valid JSON request", null);
 		}
-		LOGGER.log(Level.SEVERE, "Uncaught exception", exc);
+		ErrorLog errorLog = new ErrorLog();
+		errorLog.write(exc);
+		String errorId = errorLog.getErrorId();
 		return makeResponse(
-			Status.INTERNAL_SERVER_ERROR, "InternalServerError", GraphQLErrorFormatter.GENERIC_MESSAGE);
+			Status.INTERNAL_SERVER_ERROR, "InternalServerError",
+			GraphQLErrorFormatter.getGenericMessage(errorId), errorId);
 	}
 
-	private static Response makeResponse(Status status, String type, String message) {
+	private static Response makeResponse(Status status, String type, String message, String errorId) {
 		Map<String, Object> error = new LinkedHashMap<>();
 		error.put("type", type);
 		error.put("message", message);
 		error.put("locations", null);
+		if (errorId != null) {
+			error.put("errorId", errorId);
+		}
 		Map<String, Object> output = new LinkedHashMap<>();
 		output.put("errors", Collections.singletonList(error));
 		output.put("data", null);

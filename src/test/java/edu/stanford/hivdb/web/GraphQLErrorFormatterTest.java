@@ -44,7 +44,10 @@ public class GraphQLErrorFormatterTest {
 	}
 
 	private static void assertHidden(Throwable exc) {
-		assertEquals(PREFIX + GraphQLErrorFormatter.GENERIC_MESSAGE, format(exc).get("message"));
+		Map<String, Object> error = format(exc);
+		assertEquals(
+			PREFIX + "Internal server error (error ID: " + error.get("errorId") + ")",
+			error.get("message"));
 	}
 
 	@Test
