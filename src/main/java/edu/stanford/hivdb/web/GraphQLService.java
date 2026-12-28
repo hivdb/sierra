@@ -42,7 +42,6 @@ import graphql.GraphQL;
 import graphql.GraphQLError;
 import graphql.SerializationError;
 import graphql.UnresolvedTypeError;
-import graphql.schema.GraphQLSchema;
 
 @Path("/graphql")
 @Produces(MediaType.APPLICATION_JSON)
@@ -52,8 +51,7 @@ public class GraphQLService {
 	private final GraphQL graphql;
 
 	public GraphQLService() {
-		GraphQLSchema schema = SierraSchema.makeSchema(HIV.getInstance());
-		graphql = GraphQL.newGraphQL(schema).build();
+		graphql = SierraSchema.makeGraphQL(HIV.getInstance());
 	}
 
 	private static class GraphQLRequest {

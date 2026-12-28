@@ -1,0 +1,31 @@
+query sierrapy($patterns: [[String!]!]!, $patternNames: [String!]!) { patternAnalysis(patterns: $patterns, patternNames: $patternNames) { ...F0 } } fragment F0 on MutationsAnalysis { name
+validationResults {
+  level
+  message
+}
+drugResistance {
+  version { text, publishDate }
+  gene { name }
+  drugScores {
+    drugClass { name }
+    drug {
+      name
+      displayAbbr
+    }
+    score
+    partialScores {
+      mutations {
+        reference
+        consensus  # deprecated, use reference instead
+        position
+        AAs
+        text
+        primaryType
+        comments { type text }
+      }
+      score
+    }
+    text
+  }
+}
+ }

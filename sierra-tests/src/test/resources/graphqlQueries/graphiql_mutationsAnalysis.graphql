@@ -1,0 +1,40 @@
+query example($mutations:[String]!) {
+  currentVersion { text, publishDate },
+  mutationsAnalysis(mutations: $mutations) {
+    # Begin of mutationsAnalysis fragment
+    validationResults {
+      level,
+      message
+    },
+    drugResistance {
+      gene { name },
+      drugScores {
+        drugClass { name },
+        drug { name, displayAbbr },
+        SIR,
+        score,
+        level,
+        text,
+        partialScores {
+          mutations {
+            text
+          },
+          score
+        }
+      },
+      mutationsByTypes {
+        mutationType,
+        mutations {
+          text
+        }
+      }
+      commentsByTypes {
+        commentType,
+        comments {
+          text
+        }
+      }
+    }
+    # End of mutationsAnalysis fragment
+  }
+}
