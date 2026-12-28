@@ -25,6 +25,8 @@ import jakarta.ws.rs.ApplicationPath;
 import jakarta.ws.rs.core.Application;
 import jakarta.ws.rs.core.Context;
 
+import edu.stanford.hivdb.graphql.UncaughtExceptionMapper;
+
 @ApplicationPath("/rest")
 public class WebApplication extends Application {
 
@@ -36,6 +38,7 @@ public class WebApplication extends Application {
 		singletons.add(new GraphQLService());
 		singletons.add(new HIV2GraphQLService());
 		classes.add(CorsFilter.class);
+		classes.add(UncaughtExceptionMapper.class);
 	}
 
 	@Override
