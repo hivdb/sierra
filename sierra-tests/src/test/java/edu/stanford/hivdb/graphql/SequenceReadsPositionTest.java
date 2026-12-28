@@ -69,4 +69,39 @@ public class SequenceReadsPositionTest {
 		));
 	}
 
+	/** Assembles one PR read with an untranslated region before gag. */
+	@SuppressWarnings("unchecked")
+	private static String assembleWithPreGag(long refStart, long refEnd, String consensus) {
+		ExecutionResult result = graphQL.execute(String.format(
+			"{ sequenceReadsAnalysis(sequenceReads: [{" +
+			"name: \"test\", strain: HIV1, " +
+			"allReads: [{gene: PR, position: 1, totalReads: 100, " +
+			"allCodonReads: [{codon: \"AAA\", reads: 100}]}], " +
+			"untranslatedRegions: [{name: \"pre-gag\", " +
+			"refStart: %d, refEnd: %d, consensus: \"%s\"}]" +
+			"}]) { assembledConsensus } }",
+			refStart, refEnd, consensus
+		));
+		assertTrue(result.getErrors().toString(), result.getErrors().isEmpty());
+		Map<String, Object> data = result.getData();
+		return (String) (
+			((List<Map<String, Object>>) data.get("sequenceReadsAnalysis"))
+			.get(0).get("assembledConsensus")
+		);
+	}
+
+	@Test
+	public void testUntranslatedRegionWithinReference() {
+		String consensus = "ACG".repeat(263);
+		assertTrue(assembleWithPreGag(1, 789, consensus).startsWith(consensus + "NNN"));
+	}
+
+	@Test
+	public void testUntranslatedRegionOutsideOfReference() {
+		assertEquals("AAA", assembleWithPreGag(-2000000000L, 789, "ACGTACGTAC"));
+		assertEquals("AAA", assembleWithPreGag(0, 789, "ACGTACGTAC"));
+		assertEquals("AAA", assembleWithPreGag(780, 9720, "ACGTACGTAC"));
+		assertEquals("AAA", assembleWithPreGag(780, 2000000000L, "ACGTACGTAC"));
+	}
+
 }
