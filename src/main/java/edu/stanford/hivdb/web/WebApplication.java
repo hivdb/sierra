@@ -36,6 +36,7 @@ public class WebApplication extends Application {
 		singletons.add(new GraphQLService());
 		singletons.add(new HIV2GraphQLService());
 		classes.add(CorsFilter.class);
+		classes.add(UncaughtExceptionMapper.class);
 	}
 
 	@Override
