@@ -31,6 +31,7 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.Response.Status;
 
+import edu.stanford.hivdb.graphql.GraphQLErrorFormatter;
 import edu.stanford.hivdb.graphql.SierraSchema;
 import edu.stanford.hivdb.hivfacts.HIV;
 import edu.stanford.hivdb.utilities.Json;

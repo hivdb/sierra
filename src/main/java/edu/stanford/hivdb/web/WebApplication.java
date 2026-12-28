@@ -25,6 +25,8 @@ import jakarta.ws.rs.ApplicationPath;
 import jakarta.ws.rs.core.Application;
 import jakarta.ws.rs.core.Context;
 
+import edu.stanford.hivdb.graphql.UncaughtExceptionMapper;
+
 @ApplicationPath("/rest")
 public class WebApplication extends Application {
 

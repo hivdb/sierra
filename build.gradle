@@ -63,7 +63,7 @@ subprojects {
 }
 
 test {
-    useJUnit()
+    useJUnitPlatform()
 }
 
 jacocoTestReport {
