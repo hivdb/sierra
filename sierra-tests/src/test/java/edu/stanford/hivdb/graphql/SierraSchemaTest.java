@@ -20,6 +20,7 @@ package edu.stanford.hivdb.graphql;
 
 import static org.junit.Assert.*;
 
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -153,5 +154,20 @@ public class SierraSchemaTest {
 			"Found errors in query: " + Json.dumps(result.getErrors()),
 			result.getErrors().isEmpty());
 		System.out.println(Json.dumps(result.getData()));
+	}
+
+	/**
+	 * These fields have no getter in the Java classes, so they depend on
+	 * ExtPropertyDataFetcher instead of the one of graphql-java.
+	 */
+	@Test
+	public void testFieldsWithoutGetter() {
+		ExecutionResult result = SierraSchema.makeGraphQL(HIV.getInstance()).execute(
+			"{ currentVersion { text } " +
+			"mutationsAnalysis(mutations: [\"PR:M46L\"]) { drugResistance { mutationsByTypes { mutations { text } } } } }");
+		assertEquals(Collections.emptyList(), result.getErrors());
+		String data = Json.dumpsUgly(result.getData());
+		assertTrue(data, data.contains("{\"text\":\"" + HIV.getInstance().getLatestDrugResistAlgorithm("HIVDB") + "\"}"));
+		assertTrue(data, data.contains("{\"text\":\"M46L\"}"));
 	}
 }

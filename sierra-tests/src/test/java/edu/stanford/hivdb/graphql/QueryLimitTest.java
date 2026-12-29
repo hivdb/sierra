@@ -114,8 +114,9 @@ public class QueryLimitTest {
 		assertRejected(
 			"Cyclic selection",
 			"{ viewer { genes { drugClasses { gene { drugClasses { name } } } } } }");
+		// graphql-java has its own check for introspection queries
 		assertRejected(
-			"Cyclic selection",
+			"not asking for introspection in good faith",
 			"{ __schema { types { fields { type { fields { name } } } } } }");
 	}
 
@@ -154,6 +155,28 @@ public class QueryLimitTest {
 		assertRejected(
 			"Too many fields",
 			"{ genes { ...F } } fragment F on Gene { name ...F }");
+	}
+
+	@Test(timeout = 10000)
+	public void testTooManyTokensRejected() {
+		assertRejected(
+			"More than 100,000",
+			"{ genes { name " + "@skip(if: false) ".repeat(16000) + "} }");
+	}
+
+	/**
+	 * graphql-java accepts 15,000 tokens and 1 MB by default, which is less
+	 * than what clients need for writing reads or sequences in the query.
+	 */
+	@Test
+	public void testLargeInlineInputAllowed() {
+		String positions = "{gene: PR, position: 30, totalReads: 10, allCodonReads: [{codon: \"AAT\", reads: 10}]} ".repeat(1000);
+		assertAllowed(
+			"{ sequenceReadsAnalysis(sequenceReads: [{name: \"test\", strain: HIV1, allReads: [" +
+			positions + "]}]) { name } }");
+		assertAllowed(
+			"{ sequenceAnalysis(sequences: [{header: \"test\", sequence: \"" +
+			"N".repeat(2000000) + "\"}]) { inputSequence { header } } }");
 	}
 
 	@Test
