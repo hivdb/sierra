@@ -28,6 +28,8 @@ import edu.stanford.hivdb.hivfacts.HIV;
 import edu.stanford.hivdb.hivfacts.hiv2.HIV2;
 import edu.stanford.hivdb.mutations.MutationSet;
 import edu.stanford.hivdb.utilities.FastaUtils;
+import edu.stanford.hivdb.viruses.Gene;
+import edu.stanford.hivdb.viruses.Virus;
 
 public class PostAlignAlignerTest {
 
@@ -189,6 +191,91 @@ public class PostAlignAlignerTest {
 		);
 		assertEquals(seqIN.getAlignedAAs().length(), 296);
 		assertEquals(seqIN.getAdjustedAlignedAAs().length(), 293);
+	}
+
+	/**
+	 * Builds PR + the first numRTAAs codons of RT + IN from a sequence.
+	 *
+	 * @param padding	replaces the removed part of RT; use "" to join the pieces directly
+	 */
+	private <VirusT extends Virus<VirusT>> Sequence concatPartialRT(
+		AlignedSequence<VirusT> alignedSeq, String genePrefix, VirusT virus, int numRTAAs, String padding
+	) {
+		String nas = alignedSeq.getInputSequence().getSequence();
+		AlignedGeneSeq<VirusT> pr = alignedSeq.getAlignedGeneSequence(virus.getGene(genePrefix + "PR"));
+		AlignedGeneSeq<VirusT> rt = alignedSeq.getAlignedGeneSequence(virus.getGene(genePrefix + "RT"));
+		AlignedGeneSeq<VirusT> in = alignedSeq.getAlignedGeneSequence(virus.getGene(genePrefix + "IN"));
+		int rtStart = rt.getFirstNA() - 1;
+		return new Sequence(
+			genePrefix + "PR+" + numRTAAs + "RT+IN",
+			nas.substring(pr.getFirstNA() - 1, rtStart + numRTAAs * 3) +
+			padding +
+			nas.substring(in.getFirstNA() - 1, in.getLastNA())
+		);
+	}
+
+	private <VirusT extends Virus<VirusT>> void assertBothEndsAligned(
+		AlignedSequence<VirusT> fullSeq, String genePrefix, VirusT virus, int numRTAAs, String padding
+	) {
+		AlignedSequence<VirusT> concatSeq = Aligner.getInstance(virus).align(
+			concatPartialRT(fullSeq, genePrefix, virus, numRTAAs, padding)
+		);
+		for (String name : new String[] {"PR", "IN"}) {
+			String msg = genePrefix + name + " with " + numRTAAs + " RT codons, padding " + padding.length();
+			Gene<VirusT> gene = virus.getGene(genePrefix + name);
+			AlignedGeneSeq<VirusT> expected = fullSeq.getAlignedGeneSequence(gene);
+			AlignedGeneSeq<VirusT> actual = concatSeq.getAlignedGeneSequence(gene);
+			assertNotNull(msg, actual);
+			assertEquals(msg, expected.getFirstAA(), actual.getFirstAA());
+			assertEquals(msg, expected.getLastAA(), actual.getLastAA());
+			assertEquals(msg, expected.getMutations(), actual.getMutations());
+		}
+	}
+
+	// MiniMap2 >= 2.19 lost PR or IN of these sequences without --no-long-join
+	@Test
+	public void testConcatPartialRT() {
+		AlignedSequence<HIV> hiv1Seq = Aligner.getInstance(hiv).align(fallbackFromGenBank("JX236672"));
+		AlignedSequence<HIV2> hiv2ASeq = Aligner.getInstance(hiv2).align(fallbackFromGenBank("Z48731"));
+		AlignedSequence<HIV2> hiv2BSeq = Aligner.getInstance(hiv2).align(fallbackFromGenBank("L07625"));
+		for (int numRTAAs : new int[] {150, 240, 300, 400}) {
+			assertBothEndsAligned(hiv1Seq, "HIV1", hiv, numRTAAs, "");
+			assertBothEndsAligned(hiv2ASeq, "HIV2A", hiv2, numRTAAs, "");
+		}
+		for (int numRTAAs : new int[] {240, 300, 400}) {
+			assertBothEndsAligned(hiv2BSeq, "HIV2B", hiv2, numRTAAs, "");
+		}
+	}
+
+	@Test
+	public void testLongNsInRT() {
+		AlignedSequence<HIV> hiv1Seq = Aligner.getInstance(hiv).align(fallbackFromGenBank("JX236672"));
+		assertBothEndsAligned(hiv1Seq, "HIV1", hiv, 0, "N".repeat(560 * 3));
+		assertBothEndsAligned(hiv1Seq, "HIV1", hiv, 240, "N".repeat(320 * 3));
+	}
+
+	private void assertOnlyIN(String nas, int firstAA, int lastAA) {
+		AlignedSequence<HIV> alignedSeq = Aligner.getInstance(hiv).align(new Sequence("IN", nas));
+		assertNull(alignedSeq.getAlignedGeneSequence(hiv.getGene("HIV1PR")));
+		assertNull(alignedSeq.getAlignedGeneSequence(hiv.getGene("HIV1RT")));
+		AlignedGeneSeq<HIV> seqIN = alignedSeq.getAlignedGeneSequence(hiv.getGene("HIV1IN"));
+		assertNotNull(seqIN);
+		assertEquals(firstAA, seqIN.getFirstAA());
+		assertEquals(lastAA, seqIN.getLastAA());
+	}
+
+	// Partial IN used to lose its last codons, and leading N's were reported as RT
+	@Test
+	public void testPartialINKeepsBothEnds() {
+		String nas = fallbackFromGenBank("JX236672").getSequence();
+		String partialIN = nas.substring(1977, 1977 + 263 * 3);
+		// R262K near the 3' end, which MiniMap2 clips
+		String mutatedIN = partialIN.substring(0, 261 * 3) + "AAA" + partialIN.substring(262 * 3);
+		for (String seqIN : new String[] {partialIN, mutatedIN}) {
+			assertOnlyIN(seqIN, 1, 263);
+			assertOnlyIN(seqIN.substring(50 * 3), 51, 263);
+			assertOnlyIN("N".repeat(1680) + seqIN, 1, 263);
+		}
 	}
 
 	@Test
