@@ -4,13 +4,15 @@ import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 
 import org.apache.commons.io.IOUtils;
 
 import edu.stanford.hivdb.utilities.Json;
-import edu.stanford.hivdb.utilities.MyFileUtils;
 
 public class TestUtils {
 	
@@ -20,7 +22,13 @@ public class TestUtils {
 	public static void writeFile(String filePath, String output) {
 	
 		filePath = TEST_RESULT_FOLDER + filePath;
-		MyFileUtils.writeFile(filePath, output.toString());
+		Path path = Path.of(filePath);
+		try {
+			Files.createDirectories(path.getParent());
+			Files.writeString(path, output);
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
 	}
 	
 	public static FileOutputStream getFileOutputStream(String filePath) throws FileNotFoundException {
