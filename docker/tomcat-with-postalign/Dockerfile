@@ -9,8 +9,10 @@ RUN pip install --no-cache-dir https://github.com/hivdb/post-align/archive/${POS
 # Compiling from source under QEMU x86_64 emulation triggers gcc segfaults,
 # so we use the upstream prebuilt amd64 binary and compile from source only for arm64.
 FROM debian:bookworm-slim AS minimap2-builder
-# NOTE: MiniMap2 >= 2.18 handles --score-N=0 differently, so we stick with 2.17 for now
-ARG MINIMAP2_VERSION=2.17
+# NOTE: MiniMap2 >= 2.19 needs --no-long-join in the minimap2Opts of hivfacts
+# (data/alignment-config_hiv*.yml), otherwise one end of PR + partial RT + IN
+# sequences may be lost. PostAlignAlignerTest covers this.
+ARG MINIMAP2_VERSION=2.30
 ARG TARGETARCH
 RUN apt-get -q update && apt-get install -qqy --no-install-recommends curl ca-certificates bzip2 && \
     if [ "${TARGETARCH}" = "amd64" ]; then \
