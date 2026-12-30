@@ -487,20 +487,22 @@ make build
 ```
 
 This produces the `hivdb/sierra:latest` image. The Dockerfile is a multi-stage build:
-- **Stage 1** (`dependencies-installer`): Caches Gradle dependencies
-- **Stage 2** (`postalign-builder`): Builds the postalign Python tool
-- **Stage 3** (`builder`): Compiles all Java source, builds the WAR, compiles minimap2, and includes postalign
-- **Stage 4** (runtime): Installs Tomcat, copies WAR/minimap2/postalign into a JRE-based image
+- `postalign-installer`: Installs post-align from PyPI
+- `minimap2-builder`: Downloads (amd64) or compiles (arm64) minimap2
+- `dependencies-installer`: Caches Gradle dependencies
+- `builder`: Compiles all Java source and builds the WAR
+- `ci`: Test image with the JDK, postalign and minimap2; not part of the runtime image
+- Runtime: Installs Tomcat, copies WAR/minimap2/postalign into a JRE-based image
 
 #### 8.3: Run tests
 
-The Makefile provides targets for building the builder image and running tests:
+The Makefile provides targets for building the test image and running tests:
 
 ```bash
 make test
 ```
 
-This builds the builder image (`docker build --target builder`) and runs `gradlew test` inside it with the project mounted. The builder image includes JDK, Gradle, minimap2, postalign, and Python 3.11, so all tests including aligner-dependent ones will run.
+This builds the test image (`docker build --target ci`) and runs `gradlew test` inside it with the project mounted. The test image includes JDK, Gradle, minimap2, postalign, and Python 3.13, so all tests including aligner-dependent ones will run.
 
 To include regression tests (slow, skipped by default):
 
@@ -558,7 +560,7 @@ This test compares `MutationPatterns.dumps(algorithm)` output against JSON files
 docker run --rm \
   -v ~/gitrepo/sierra:/project \
   -w /project \
-  hivdb/sierra-builder:latest \
+  hivdb/sierra-ci:latest \
   bash -c '/sierra/gradlew --no-daemon generateMutationPatterns > /project/local/generate-patterns.txt 2>&1; echo "exit: $?"'
 ```
 
@@ -576,13 +578,13 @@ make sync-hivfacts
 
 **Algorithm comparison expectations** (`AlgorithmComparisonRegressionTest`):
 
-This test aligns test sequences and compares `AlgorithmComparison.compareAll()` output against `sierra-tests/src/test/resources/AlgorithmComparisonTestExpecteds.json`. The generator invokes the aligner (minimap2 + postalign), both of which are available in the builder image. This generator takes several minutes to run.
+This test aligns test sequences and compares `AlgorithmComparison.compareAll()` output against `sierra-tests/src/test/resources/AlgorithmComparisonTestExpecteds.json`. The generator invokes the aligner (minimap2 + postalign), both of which are available in the test image. This generator takes several minutes to run.
 
 ```bash
 docker run --rm \
   -v ~/gitrepo/sierra:/project \
   -w /project \
-  hivdb/sierra-builder:latest \
+  hivdb/sierra-ci:latest \
   bash -c '/sierra/gradlew --no-daemon generateAlgorithmComparison > /project/local/generate-algcomp.txt 2>&1; echo "exit: $?"'
 ```
 
@@ -595,7 +597,7 @@ cp sierra-tests/testResult/src/test/resources/AlgorithmComparisonTestExpecteds.j
 
 #### 8.7: Run regression tests (MANDATORY)
 
-After regenerating expectations and fixing unit tests, rebuild the builder and run the full test suite including regression tests:
+After regenerating expectations and fixing unit tests, rebuild the image and run the full test suite including regression tests:
 
 ```bash
 make test-regression > local/test-regression.txt 2>&1; echo "exit: $?"
@@ -613,8 +615,8 @@ Then retry. All tests must pass (zero failures) before proceeding.
 **Important notes:**
 - Generator source code: `sierra-tests/src/test/java/.../mutationpattern/MutationPatternExpectedsGenerator.java` and `sierra-tests/src/test/java/.../scripts/AlgorithmComparisonTestExpectedsGenerator.java`
 - Generators write to `sierra-tests/testResult/` (the Gradle `JavaExec` task uses the subproject dir as working directory, and `TestUtils.writeFile()` prepends `testResult/`)
-- Both generators can run in the builder image (which includes minimap2 and postalign)
-- After copying generated pattern files, always re-run `make sync-hivfacts` before rebuilding the builder
+- Both generators can run in the test image (which includes minimap2 and postalign)
+- After copying generated pattern files, always re-run `make sync-hivfacts` before rebuilding the image
 - Use `docker top <container-id>` to inspect what a long-running container is doing
 
 ## Important Reminders

@@ -9,25 +9,23 @@ sync-hivfacts:
 build: sync-hivfacts
 	@docker build -t ${DOCKERREPO} .
 
-build-builder: sync-hivfacts
-	@docker build --target builder -t hivdb/sierra-builder .
-
-test: build-builder
-	@docker run --rm \
-		-v $(shell pwd):/project \
-		-w /project \
-		hivdb/sierra-builder:latest \
-		/sierra/gradlew --no-daemon test
-
-test-regression: build-builder
-	@docker run --rm \
-		-v $(shell pwd):/project \
-		-w /project \
-		hivdb/sierra-builder:latest \
-		/sierra/gradlew --no-daemon test -PenableRegressionTest
-
+# Image with the test tools (JDK, postalign, minimap2); also built by the GitHub workflow
 build-ci:
-	@docker build -t hivdb/sierra-ci -f Dockerfile.CI .
+	@docker build --target ci -t hivdb/sierra-ci .
+
+test: build-ci
+	@docker run --rm \
+		-v $(shell pwd):/project \
+		-w /project \
+		hivdb/sierra-ci:latest \
+		./gradlew --no-daemon test
+
+test-regression: build-ci
+	@docker run --rm \
+		-v $(shell pwd):/project \
+		-w /project \
+		hivdb/sierra-ci:latest \
+		./gradlew --no-daemon test -PenableRegressionTest
 
 build-dp:
 	@echo "Build deployment version..."
@@ -51,10 +49,6 @@ inspect:
 	@docker exec -it hivdb-sierra-dev /bin/bash
 
 # Release builds
-release-ci: build-ci
-	@docker login
-	@docker push hivdb/sierra-ci:latest
-
 release: sync-hivfacts
 	@docker login
 	@docker buildx build --platform ${PLATFORMS} \
@@ -79,4 +73,4 @@ sync-to-testing:
 release-testing:
 	@make release DOCKERREPO=hivdb/sierra-testing
 
-.PHONY: sync-hivfacts build build-builder test test-regression force-build dev inspect release release-ci release-dp release-testing sync-to-testing
+.PHONY: sync-hivfacts build build-ci test test-regression force-build dev inspect release release-dp release-testing sync-to-testing
