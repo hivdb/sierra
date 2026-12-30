@@ -1,6 +1,5 @@
 .gradle
 sierra-tests
-docker
 .git
 bin
 build
