@@ -1,0 +1,1531 @@
+schema {
+  query: Root
+}
+
+type AAReads {
+  "A single amino acid."
+  aminoAcid: Char
+  "The number of reads for this amino acid in the mutation."
+  numReads: Long
+  "Percent (range: 0 - 100) of this amino acid in the mutation."
+  percent: Float
+}
+
+type AlgorithmComparison {
+  drugClass: DrugClass
+  drugScores: [ComparableDrugScore]
+}
+
+type AlignedGeneSequence {
+  "adjusted aligned protein sequence without insertions and insertion gaps. Mixtures are represented as \"X\"."
+  adjustedAlignedAAs(
+    "Sequences alignment target strain."
+    targetStrain: String
+  ): String
+  "adjusted aligned DNA sequence without insertions and insertion gaps."
+  adjustedAlignedNAs(
+    "Sequences alignment target strain."
+    targetStrain: String
+  ): String
+  "Aligned protein sequence without insertions and insertion gaps. Mixtures are represented as \"X\"."
+  alignedAAs: String
+  "Aligned DNA sequence without insertions and insertion gaps."
+  alignedNAs: String
+  "Number of ambiguous positions without counting unsequenced regions and multiple continuous deletions"
+  ambiguousMutationCount: Int
+  "Number of APOBEC DRMs without counting unsequenced regions and multiple continuous deletions"
+  apobecDRMCount: Int
+  "Number of APOBEC mutations without counting unsequenced regions and multiple continuous deletions"
+  apobecMutationCount: Int
+  "Number of deletions"
+  deletionCount: Int
+  "The first aligned position (start from 1) in protein relative to the reference sequence."
+  firstAA: Int
+  "The first aligned position (start from 1) in DNA relative to the input sequence."
+  firstNA: Int
+  "All frame shifts found in this aligned gene sequence."
+  frameShifts: [FrameShift]
+  "Sequence gene and the reference sequence."
+  gene: Gene
+  "Number of insertions"
+  insertionCount: Int
+  "The last aligned position (start from 1) in protein relative to the reference sequence."
+  lastAA: Int
+  "The last aligned position (start from 1) in DNA relative to the input sequence."
+  lastNA: Int
+  "The match percentage of input sequence aligned to the reference sequence."
+  matchPcnt: Float
+  "Number of mutations without counting unsequenced regions and multiple continuous deletions"
+  mutationCount: Int
+  "All mutations found in the aligned sequence."
+  mutations(
+    "List of possible mutation strings that should be included in this query if presented. Gene need to be prepend if the gene is not able to be inferred from the context."
+    customList: [String],
+    "Specify a drug class for filtering the mutation set."
+    drugClass: DrugClassEnum,
+    "List of filter options for the mutation set."
+    filterOptions: [MutationSetFilterOption],
+    "Specify a mutation type for filtering the mutation set."
+    mutationType: MutationType
+  ): [Mutation]
+  "Formatted pairwise output of the aligned sequence."
+  prettyPairwise: PrettyPairwise
+  "The amino acid size of this sequence without unsequenced region (Ns)."
+  size: Int
+  "Number of positions with stop codons without counting unsequenced regions and multiple continuous deletions"
+  stopCodonCount: Int
+  "The unsequenced regions of this aligned gene sequence."
+  unsequencedRegions: UnsequencedRegions
+  "Number of unusual mutations without counting unsequenced regions and multiple continuous deletions"
+  unusualMutationCount: Int
+}
+
+"Comment bound to a certain mutation object."
+type BoundMutationComment {
+  "The mutation that bound to this comment."
+  boundMutation: Mutation
+  "Corresponding drug class."
+  drugClass: DrugClass
+  "Corresponding gene."
+  gene: Gene
+  "Text should be highlighted in the comment."
+  highlightText: [String]
+  "Unique name of the comment."
+  name: String
+  "Comment text."
+  text: String
+  "Mutated amino acid(s) that triggered the comment."
+  triggeredAAs: String @deprecated(reason : "Use `boundMutation { displayAAs }` instead.")
+  "Mutation type of this comment."
+  type: CommentType
+}
+
+"Prevalence data for an input mutation."
+type BoundMutationPrevalence {
+  "The mutation matched these prevalence data."
+  boundMutation: Mutation
+  "Prevalence data that matched the mutation."
+  matched: [MutationPrevalenceByAA]
+  "Other prevalence data at the mutation position."
+  others: [MutationPrevalenceByAA]
+}
+
+"Subtype of certain sequence."
+type BoundSubtype {
+  "String of shown subtype and distance percentage. The shown subtype can be in the form of unknown subtype of recombination like \"B + C\"."
+  display: String
+  "The distance percentage compares to the subtype of given sequence. 0.0 means completely the same."
+  distancePcnt: Float
+  "Name of the subtype."
+  name: Subtype
+}
+
+type CommentsByType {
+  "Type of these comments."
+  commentType: CommentType
+  "Comments belong to this type."
+  comments: [BoundMutationComment]
+  "Type of these comments."
+  mutationType: CommentType @deprecated(reason : "Use `commentType` instead.")
+}
+
+type ComparableDrugScore {
+  "One of the three step resistance levels of the drug."
+  SIR: SIR
+  "The name of algorithm which calculated this score."
+  algorithm: String
+  "Drug of this score."
+  drug: Drug
+  "Text explanation on how this level get calculated."
+  explanation: String
+  "Readable resistance level defined by the algorithm for the drug."
+  interpretation: String
+}
+
+"Related `mixtureRate` and `minPrevalence`."
+type CutoffKeyPoint {
+  "Is current `mixtureRate` above the input threshold `maxMixtureRate`?"
+  isAboveMixtureRateThreshold: Boolean
+  "Is current `minPrevalence` below the input argument `minPrevalence`?"
+  isBelowMinPrevalenceThreshold: Boolean
+  "Minimal prevalence of all included codons"
+  minPrevalence: Float
+  "Mixture rate of all included NAs"
+  mixtureRate: Float
+}
+
+"Descriptive statistics for a list of values."
+type DescriptiveStatistics {
+  "The maximum of the available values."
+  max: Float
+  "The arithmetic mean of the available values."
+  mean: Float
+  "The minimum of the available values."
+  min: Float
+  "The number of the available values."
+  n: Float
+  "An estimate for the pth percentile of the stored values."
+  percentile(
+    "The requested percentile (scaled from 0 - 100)"
+    p: Float
+  ): Float
+  "The standard deviation of the available values."
+  standardDeviation: Float
+  "The sum of the available values."
+  sum: Float
+  "The set of available values."
+  values: [Float]
+}
+
+"Antiviral drug."
+type Drug {
+  "Display abbreviation of the drug."
+  displayAbbr: String
+  "Drug class the drug belongs to."
+  drugClass: DrugClass
+  "Full name of the drug."
+  fullName: String
+  "Name of the drug."
+  name: DrugEnum
+}
+
+"Antiviral drug class."
+type DrugClass {
+  "All drug resistance mutations (DRMs) of this drug class."
+  drugResistMutations(
+    "List of possible mutation strings that should be included in this query if presented. Gene need to be prepend if the gene is not able to be inferred from the context."
+    customList: [String],
+    "Specify a drug class for filtering the mutation set."
+    drugClass: DrugClassEnum,
+    "List of filter options for the mutation set."
+    filterOptions: [MutationSetFilterOption],
+    "Specify a mutation type for filtering the mutation set."
+    mutationType: MutationType
+  ): [Mutation]
+  "Drugs of this drug class."
+  drugs: [Drug]
+  "Full name of the drug class."
+  fullName: String
+  "Gene the drug class belongs to."
+  gene: Gene
+  "Indicate if any mutation is classified as Drug Resistance Mutation (DRM) for this drug class."
+  hasDrugResistMutations: Boolean
+  "Indicate if any mutation is classified as Treatment Selected Mutation (TSM) for this drug class."
+  hasRxSelectedMutations: Boolean
+  "Indicate if any mutation is classified as Surveillance Drug Resistance Mutation (SDRM) for this drug class."
+  hasSurveilDrugResistMutations: Boolean
+  "Supported mutation types of current gene."
+  mutationTypes: [MutationType]
+  "Name of the drug class."
+  name: DrugClassEnum
+  "All treatment selected mutations (TSMs) of this drug class."
+  rxSelectedMutations(
+    "List of possible mutation strings that should be included in this query if presented. Gene need to be prepend if the gene is not able to be inferred from the context."
+    customList: [String],
+    "Specify a drug class for filtering the mutation set."
+    drugClass: DrugClassEnum,
+    "List of filter options for the mutation set."
+    filterOptions: [MutationSetFilterOption],
+    "Specify a mutation type for filtering the mutation set."
+    mutationType: MutationType
+  ): [Mutation]
+  "All surveillance drug resistance mutations (SDRMs) of this drug class."
+  surveilDrugResistMutations(
+    "List of possible mutation strings that should be included in this query if presented. Gene need to be prepend if the gene is not able to be inferred from the context."
+    customList: [String],
+    "Specify a drug class for filtering the mutation set."
+    drugClass: DrugClassEnum,
+    "List of filter options for the mutation set."
+    filterOptions: [MutationSetFilterOption],
+    "Specify a mutation type for filtering the mutation set."
+    mutationType: MutationType
+  ): [Mutation]
+}
+
+"Partial score by mutation."
+type DrugPartialScore {
+  "Score triggering mutations."
+  mutations: [Mutation]
+  "Score number."
+  score: Float
+}
+
+type DrugResistance {
+  "Get used drug resistance algorithm."
+  algorithm: DrugResistanceAlgorithm
+  commentsByTypes: [CommentsByType]
+  "List of drug levels and scores."
+  drugScores(
+    "Specify drug class. Leave this argument empty will return all drugs."
+    drugClass: DrugClassEnum
+  ): [DrugScore]
+  "Gene of the drug resistance report."
+  gene: Gene
+  mutationsByTypes: [MutationsByType]
+  version: DrugResistanceAlgorithm @deprecated(reason : "Use field `algorithm` instead.")
+}
+
+"A drug resistance algorithm."
+type DrugResistanceAlgorithm {
+  "algorithm family and version for display."
+  display: String
+  "algorithm family."
+  family: String
+  "Publish date of this version."
+  publishDate: String
+  "algorithm target strain."
+  strain: Strain
+  "get key name of this algorithm."
+  text: String
+  "algorithm version."
+  version: String
+}
+
+type DrugScore {
+  "One of the three step resistance levels of the drug."
+  SIR: SIR
+  "The drug."
+  drug: Drug
+  "The drug class."
+  drugClass: DrugClass
+  "Resistance level (1 - 5) of the drug."
+  level: Int
+  "List of partial scores that contributed to this total score."
+  partialScores: [DrugPartialScore]
+  "Resistance score of the drug."
+  score: Float
+  "Readable resistance level of the drug."
+  text: String
+}
+
+"Frame shift (NAs length < 3) found in aligned sequence."
+type FrameShift {
+  "Nucleic acid(s) of the frame shift."
+  NAs: String
+  "Gene the frame shift belongs to."
+  gene: Gene
+  "The frame shift is a deletion or not."
+  isDeletion: Boolean
+  "The frame shift is an insertion or not."
+  isInsertion: Boolean
+  "Position of the frame shift."
+  position: Int
+  "DNA size of the frame shift."
+  size: Int
+  "Formatted readable text of this frame shift."
+  text: String
+}
+
+"Virus genes"
+type Gene {
+  "AA length of current gene."
+  AASize: Int
+  "NA length of current gene."
+  NASize: Int
+  consensus: String @deprecated(reason : "Use field `refSequence` instead.")
+  "Supported drug classes of current gene."
+  drugClasses: [DrugClass]
+  length: Int @deprecated(reason : "Use `AASize` instead.")
+  "Supported mutation types of current gene."
+  mutationTypes: [MutationType]
+  "Name of the gene (without strain name)."
+  name: EnumGene
+  "Name of the gene (with strain name)."
+  nameWithStrain: String
+  "Reference sequence of this gene."
+  refSequence: String
+  reference: String @deprecated(reason : "Use field `refSequence` instead.")
+  "Virus strain referred by this gene."
+  strain: Strain
+}
+
+type GeneMutations {
+  "Gene of the mutation set."
+  gene: Gene
+  "All mutations of this gene."
+  mutations(
+    "List of possible mutation strings that should be included in this query if presented. Gene need to be prepend if the gene is not able to be inferred from the context."
+    customList: [String],
+    "Specify a drug class for filtering the mutation set."
+    drugClass: DrugClassEnum,
+    "List of filter options for the mutation set."
+    filterOptions: [MutationSetFilterOption],
+    "Specify a gene/genes for filtering the mutation set."
+    includeGenes: [EnumGene] = [PR, RT, IN],
+    "Specify a mutation type for filtering the mutation set."
+    mutationType: MutationType
+  ): [Mutation]
+}
+
+type GeneSequenceReads {
+  "Aligned protein sequence without insertions and insertion gaps. Mixtures are represented as \"X\"."
+  alignedAAs: String
+  "Aligned DNA sequence without insertions and insertion gaps."
+  alignedNAs: String
+  "Position codon reads in this gene sequence."
+  allPositionCodonReads: [PositionCodonReads]
+  "The first sequenced position (start from 1) in protein relative to the reference sequence."
+  firstAA: Int
+  "Sequence gene and the reference sequence."
+  gene: Gene
+  "Histogram data for sequence reads."
+  histogram(
+    "Aggregation option."
+    aggregatesBy: EnumSequenceReadsHistogramAggregatesOption = Position,
+    "Bin ticks wanted in this histogram. (either `numBins` or `binTicks` must be provided; at most 200 bins)"
+    binTicks: [Float] = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2],
+    "Generate cumulative histogram data instead."
+    cumulative: Boolean = true,
+    "Number of bins wanted in this histogram. (either `numBins` or `binTicks` must be provided; at most 200 bins)"
+    numBins: Int,
+    "Percent lower limit of filtering codon reads (range: 0-100)."
+    pcntLowerLimit: Float = 0.001,
+    "Percent lower limit of filtering codon reads (range: 0-100)."
+    pcntUpperLimit: Float = 0.2
+  ): SequenceReadsHistogram
+  "Position codon reads in this gene sequence (json formated)."
+  internalJsonAllPositionCodonReads(
+    "Exclude codons with proportions higher than specified value (0 - 1)."
+    maxProportion: Float,
+    "Exclude codons with proportions lower than specified value (0 - 1)."
+    minProportion: Float,
+    "Exclude codons matched subtype B consensus."
+    mutationOnly: Boolean = false
+  ): String
+  "The last sequenced position (start from 1) in protein relative to the reference sequence."
+  lastAA: Int
+  "Number of mutations without counting unsequenced regions and multiple continuous deletions"
+  mutationCount: Int
+  "All mutations found in the aligned sequence."
+  mutations(
+    "List of possible mutation strings that should be included in this query if presented. Gene need to be prepend if the gene is not able to be inferred from the context."
+    customList: [String],
+    "Specify a drug class for filtering the mutation set."
+    drugClass: DrugClassEnum,
+    "List of filter options for the mutation set."
+    filterOptions: [MutationSetFilterOption],
+    "Specify a mutation type for filtering the mutation set."
+    mutationType: MutationType
+  ): [Mutation]
+  "The sequenced positions of this sequence."
+  numPositions: Int
+  "Descriptive statistics of all read depth."
+  readDepthStats: DescriptiveStatistics
+  "The amino acid size of this sequence including unsequenced region."
+  size: Int
+  "The unsequenced regions of this aligned gene sequence."
+  unsequencedRegions: UnsequencedRegions
+  "Number of unusual mutations without counting unsequenced regions and multiple continuous deletions"
+  unusualMutationCount: Int
+}
+
+type HIVBoundSubtype {
+  "A full list of HXB2 positions that present with discordance."
+  discordanceList: [Int]
+  "The display subtype(s) with the distance percent."
+  display: String
+  displayGenotypes: [HIVSubtype] @deprecated(reason : "Use field `displaySubtypes` instead.")
+  "There are several rules applied for subtype displaying. This field lists subtypes that were used in constructing the final result in `display` and `displayWithoutDistance`."
+  displaySubtypes: [HIVSubtype]
+  "The display subtype(s) without the distance percent."
+  displayWithoutDistance: String
+  "The distance between bound sequence and coressponding reference. Noted that 0 <= distance <= 1."
+  distance: Float
+  "The distance between bound sequence and coressponding reference. Noted that 0% <= distancePcnt <= 100%."
+  distancePcnt: String
+  "The first compared/matched NA position in HXB2."
+  firstNA: Int
+  genotype: HIVSubtype @deprecated(reason : "Use field `subtype` instead.")
+  "The last compared/matched NA position in HXB2."
+  lastNA: Int
+  "Accession number of the reference being compared."
+  referenceAccession: String
+  "Country where this reference sequence was collected."
+  referenceCountry: String
+  "Year this reference sequence was collected."
+  referenceYear: Int
+  "The original subtype found by comparison. The value of this field is UNPROCESSED. You probably want to use field `display` for the final result."
+  subtype: HIVSubtype
+}
+
+type HIVSubtype {
+  "Classification level of the subtype."
+  classificationLevel: HIVClassificationLevel
+  "Full name of current species, group, or subtype."
+  displayName: String
+  "Short name of current species, group, or subtype. Also used for indexing internally."
+  indexName: String
+}
+
+type Mutation {
+  "A list of AAs. Highly ambiguous mixture is not replaced to X."
+  AAChars: [String]
+  "The mutated AA(s) with possibly inserted AA(s). Highly ambiguous mixture is not replaced to X."
+  AAs: String
+  "If the mutation is a drug resistance mutation (DRM), which drug class it belongs to."
+  DRMDrugClass: DrugClass
+  "If the mutation is an SDRM, which drug class it belongs to."
+  SDRMDrugClass: DrugClass
+  "If the mutation is a TSM, which drug class it belongs to."
+  TSMDrugClass: DrugClass
+  "A list of read count / prevalence for each amino acid of this mutation."
+  allAAReads: [AAReads]
+  "Mutation comments."
+  comments: [BoundMutationComment]
+  consensus: String @deprecated(reason : "Use field `reference` instead.")
+  "A list of AAs."
+  displayAAChars: [String]
+  "The mutated AA(s) with possibly inserted AA(s)."
+  displayAAs: String
+  "Mutation gene."
+  gene: Gene
+  "The mutation contains stop codon or not."
+  hasStop: Boolean
+  "The inserted codon(s) when the mutation is extracting from an aligned sequence."
+  insertedNAs: String
+  "The mutation is a highly ambiguous mutation or not."
+  isAmbiguous: Boolean
+  "The mutation is a drug resistance mutation (DRM) might be caused by APOBEC-mediated G-to-A hypermutation or not."
+  isApobecDRM: Boolean
+  "The mutation is a signature APOBEC-mediated G-to-A hypermutation or not."
+  isApobecMutation: Boolean
+  "If the mutation is a drug resistance mutation (DRM) or not."
+  isDRM: Boolean
+  "The mutation is a deletion or not."
+  isDeletion: Boolean
+  "The mutation is an insertion/deletion, or not."
+  isIndel: Boolean
+  "The mutation is an insertion or not."
+  isInsertion: Boolean
+  "The mutation is a Surveillance Drug Resistance Mutation (SDRM) or not."
+  isSDRM: Boolean
+  "If the mutation is from unsequenced region."
+  isUnsequenced: Boolean
+  "The mutation is a low prevalence (unusual) mutation or not."
+  isUnusual: Boolean
+  "Position of the mutation."
+  position: Int
+  "Primary type of the mutation."
+  primaryType: MutationType
+  "Amino acid reference at this gene sequence position."
+  reference: String
+  "Formatted short text of the mutation (without gene)."
+  shortText: String
+  "Formatted text of the mutation (without gene)."
+  text: String
+  "Total reads at this position (only available for SequenceReadsAnalysis)"
+  totalReads: Long
+  "The mutated codon when the mutation is extracting from an aligned sequence."
+  triplet: String
+  "Ordered list of mutation type(s). List size can be larger than 1 when the mutation is a mixture."
+  types: [MutationType]
+  "The unusual AA(s)."
+  unusualAAs: String
+}
+
+"Prevalence data for a single mutation."
+type MutationPrevalence {
+  "The amino acid at this position."
+  AA: String
+  "Total number of naive samples which contain the mutation."
+  frequencyNaive: Int
+  "Total number of treated samples which contain the mutation."
+  frequencyTreated: Int
+  "Proportion of certain mutation occured in the naive samples which contain that position. Equals to 100 * frequencyNaive / totalNaive."
+  percentageNaive: Float
+  "Proportion of certain mutation occured in the treated samples which contain that position. Equals to 100 * frequencyTreated / totalTreated."
+  percentageTreated: Float
+  "Subtype this prevalence belongs to."
+  subtype: MutationPrevalenceSubtype
+  "Total number of naive samples which contain the mutation position."
+  totalNaive: Int
+  "Total number of treated samples which contain the mutation position."
+  totalTreated: Int
+}
+
+"Prevalence data for a single AA (or ins/deletion)."
+type MutationPrevalenceByAA {
+  "The amino acid."
+  AA: String
+  "Prevalence data of each subtype."
+  subtypes: [MutationPrevalence]
+}
+
+"Main subtype that mutation prevalence supported."
+type MutationPrevalenceSubtype {
+  "Subtype name."
+  name: String
+  "Sbutype statistics by genes."
+  stats(
+    "Genes to be included in the results"
+    includeGenes: [EnumGene] = [PR, RT, IN]
+  ): [MutationPrevalenceSubtypeStat]
+}
+
+"Statistics data for the subtype."
+type MutationPrevalenceSubtypeStat {
+  "Gene the statistic belongs to."
+  gene: Gene
+  "Total number of naive samples."
+  totalNaive: Int
+  "Total number of treated samples."
+  totalTreated: Int
+}
+
+type MutationsAnalysis {
+  "List of ASI comparison results."
+  algorithmComparison(
+    "One or more of the built-in ASI algorithms."
+    algorithms: [ASIAlgorithm],
+    "One or more of custom ASI algorithms."
+    customAlgorithms: [CustomASIAlgorithm]
+  ): [AlgorithmComparison]
+  "Mutations groupped by gene."
+  allGeneMutations(
+    "Genes to be included in the results"
+    includeGenes: [EnumGene] = [PR, RT, IN]
+  ): [GeneMutations]
+  "List of drug resistance results by genes."
+  drugResistance(
+    "One of the built-in ASI algorithms."
+    algorithm: ASIAlgorithm = HIVDB_10_2,
+    "Genes to be included in the results"
+    includeGenes: [EnumGene] = [PR, RT, IN]
+  ): [DrugResistance]
+  "List of mutation prevalence results."
+  mutationPrevalences(
+    "Genes to be included in the results"
+    includeGenes: [EnumGene] = [PR, RT, IN]
+  ): [BoundMutationPrevalence]
+  "Optional name provided by client to identify this mutation list."
+  name: String
+  "Validation results for the mutation list."
+  validationResults(
+    "Genes to be included in the results"
+    includeGenes: [EnumGene] = [PR, RT, IN]
+  ): [ValidationResult]
+}
+
+type MutationsByType {
+  "Drug class of these mutations."
+  drugClass: DrugClass
+  "Type of these mutations."
+  mutationType: MutationType
+  "Mutations belong to this type."
+  mutations: [Mutation]
+}
+
+"A single codon reads."
+type OneCodonReads {
+  "Amino acid prevalence in HIVDB database (0.0 - 1.0)"
+  aaPercent: Float
+  "The corresponding amino acid."
+  aminoAcid: String
+  "The triplet codon. Insertion should be append to the triplet NAs directly. Deletion should use '-'."
+  codon: String
+  "Codon prevalence in HIVDB database (0.0 - 1.0)"
+  codonPercent: Float
+  "The amino acid is a drug resistance mutation (DRM) might be caused by APOBEC-mediated G-to-A hypermutation."
+  isApobecDRM: Boolean
+  "The amino acid is a signature APOBEC-mediated hypermutation."
+  isApobecMutation: Boolean
+  "The amino acid is a known drug resistance mutation (DRM)."
+  isDRM: Boolean
+  "The amino acid is the same as the reference (consensus) amino acid."
+  isReference: Boolean
+  "The amino acid is an unusual mutation."
+  isUnusual: Boolean
+  "Codon proportion of current position (0.0 - 1.0)"
+  proportion: Float
+  "Number of reads for this codon."
+  reads: Long
+  "The corresponding reference amino acid."
+  refAminoAcid: String
+}
+
+type OneCodonReadsCoverage {
+  "Gene of this record."
+  gene: Gene
+  "This position is trimmed or not."
+  isTrimmed: Boolean
+  "Codon position in this gene."
+  position: Long
+  "Total reads of this position."
+  totalReads: Long
+}
+
+"Codon reads at a single position."
+type PositionCodonReads {
+  "All codon reads at this position."
+  codonReads(
+    "Exclude codons with proportions higher than specified value (0 - 1)."
+    maxProportion: Float,
+    "Exclude codons with proportions lower than specified value (0 - 1)."
+    minProportion: Float,
+    "Exclude codons matched subtype B consensus."
+    mutationOnly: Boolean = false
+  ): [OneCodonReads]
+  "Gene of this position."
+  gene: Gene
+  "Codon/amino acid position."
+  position: Int
+  "Total reads at this position. The field will be automatically calculated from `allCodonReads` if it's absent."
+  totalReads: Long
+}
+
+"Formatted pairwise result of the aligned sequence."
+type PrettyPairwise {
+  "Formmated aligned DNA sequence line."
+  alignedNAsLine: [String]
+  "Formmated amino acid mutation line."
+  mutationLine: [String]
+  "Formmated numeric position line."
+  positionLine: [String]
+  "Formmated reference protein sequence line."
+  refAALine: [String]
+}
+
+type Root {
+  "Current Sierra program version."
+  currentProgramVersion: SierraVersion
+  "Current HIVDB algorithm version."
+  currentVersion: DrugResistanceAlgorithm
+  "List all supported genes."
+  genes(
+    "Genes to be requested."
+    names: [EnumGene]
+  ): [Gene]
+  "List all supported virus subtypes by mutation prevalence."
+  mutationPrevalenceSubtypes: [MutationPrevalenceSubtype]
+  "Analyze a list of mutations belong to a single sequence and output result."
+  mutationsAnalysis(
+    "Mutations to be analyzed."
+    mutations: [String]
+  ): MutationsAnalysis
+  """
+  Analyze mutation patterns (multiple lists of mutations) and output result.
+  The output list will be in the same order as the input list.
+  """
+  patternAnalysis(
+    "Optional name for each mutation set. Length must be same to patterns."
+    patternNames: [String],
+    "Lists of mutations to be analyzed."
+    patterns: [[String]]
+  ): [MutationsAnalysis]
+  "Analyze sequences and output results."
+  sequenceAnalysis(
+    "Sequences to be analyzed."
+    sequences: [UnalignedSequenceInput]
+  ): [SequenceAnalysis]
+  "Analyze sequence reads and output results."
+  sequenceReadsAnalysis(
+    "Sequence reads to be analyzed."
+    sequenceReads: [SequenceReadsInput]
+  ): [SequenceReadsAnalysis]
+  "Same as Root. Keep for compatible reason."
+  viewer: Viewer @deprecated(reason : "Use `Root` directly.")
+}
+
+type SequenceAnalysis {
+  "List of ASI comparison results."
+  algorithmComparison(
+    "One or more of the built-in ASI algorithms."
+    algorithms: [ASIAlgorithm],
+    "One or more of custom ASI algorithms."
+    customAlgorithms: [CustomASIAlgorithm]
+  ): [AlgorithmComparison]
+  "List of aligned sequence distinguished by genes."
+  alignedGeneSequences(
+    "Genes to be included in the results"
+    includeGenes: [EnumGene] = [PR, RT, IN]
+  ): [AlignedGeneSequence]
+  "Number of ambiguous positions without counting unsequenced regions and multiple continuous deletions"
+  ambiguousMutationCount: Int
+  "Number of APOBEC DRMs without counting unsequenced regions and multiple continuous deletions"
+  apobecDRMCount: Int
+  "Number of APOBEC mutations without counting unsequenced regions and multiple continuous deletions"
+  apobecMutationCount: Int
+  "Available genes found in the sequence."
+  availableGenes: [Gene]
+  "The best matching genotype."
+  bestMatchingGenotype: HIVBoundSubtype @deprecated(reason : "Use field `bestMatchingSubtype` instead.")
+  "The best matching subtype."
+  bestMatchingSubtype: HIVBoundSubtype
+  "Number of deletions"
+  deletionCount: Int
+  "List of drug resistance results by genes."
+  drugResistance(
+    "One of the built-in ASI algorithms."
+    algorithm: ASIAlgorithm = HIVDB_10_2,
+    "Genes to be included in the results"
+    includeGenes: [EnumGene] = [PR, RT, IN]
+  ): [DrugResistance]
+  "Number of frame shifts"
+  frameShiftCount: Int
+  "List of all frame shifts"
+  frameShifts(
+    "Genes to be included in the results"
+    includeGenes: [EnumGene] = [PR, RT, IN]
+  ): [FrameShift]
+  "List of virus groups or subtypes, or species. Sorted by the similarity from most to least."
+  genotypes(
+    "Fetch only the first nth closest genotypes. Default to 2."
+    first: Int = 2
+  ): [HIVBoundSubtype] @deprecated(reason : "Use field `subtypesV2` instead.")
+  "The original unaligned sequence."
+  inputSequence: UnalignedSequenceOutput
+  "Number of insertions"
+  insertionCount: Int
+  "True if the alignment result was based on the reverse complement of input sequence."
+  isReverseComplement: Boolean
+  mixturePcnt: Float @deprecated(reason : "Use field `mixtureRate` * 100 instead.")
+  "Mixture rate of the sequence. Notes only RYMWKS are counted."
+  mixtureRate: Float
+  "Number of mutations without counting unsequenced regions and multiple continuous deletions"
+  mutationCount: Int
+  "List of mutation prevalence results."
+  mutationPrevalences(
+    "Genes to be included in the results"
+    includeGenes: [EnumGene] = [PR, RT, IN]
+  ): [BoundMutationPrevalence]
+  "All mutations found in the aligned sequence."
+  mutations(
+    "List of possible mutation strings that should be included in this query if presented. Gene need to be prepend if the gene is not able to be inferred from the context."
+    customList: [String],
+    "Specify a drug class for filtering the mutation set."
+    drugClass: DrugClassEnum,
+    "List of filter options for the mutation set."
+    filterOptions: [MutationSetFilterOption],
+    "Specify a gene/genes for filtering the mutation set."
+    includeGenes: [EnumGene] = [PR, RT, IN],
+    "Specify a mutation type for filtering the mutation set."
+    mutationType: MutationType
+  ): [Mutation]
+  "Number of positions with stop codons without counting unsequenced regions and multiple continuous deletions"
+  stopCodonCount: Int
+  "Virus strain of this sequence."
+  strain: Strain
+  "Formatted text for best matching subtype."
+  subtypeText: String @deprecated(reason : "Use field `bestMatchingSubtype { display }` instead.")
+  "List of virus groups or subtypes, or species. Sorted by the similarity from most to least."
+  subtypes(
+    "Fetch only the first nth closest subtypes. Default to 2."
+    first: Int = 2
+  ): [BoundSubtype] @deprecated(reason : "Use field `subtypesV2` instead.")
+  "List of virus groups or subtypes, or species. Sorted by the similarity from most to least."
+  subtypesV2(
+    "Fetch only the first nth closest subtypes. Default to 2."
+    first: Int = 2
+  ): [HIVBoundSubtype]
+  "Number of unusual mutations without counting unsequenced regions and multiple continuous deletions"
+  unusualMutationCount: Int
+  "Validation results for this sequence."
+  validationResults(
+    "Genes to be included in the results"
+    includeGenes: [EnumGene] = [PR, RT, IN]
+  ): [ValidationResult]
+}
+
+type SequenceReadsAnalysis {
+  "The actual minimal prevalence cutoff applied on this sequence."
+  actualMinPrevalence: Float
+  "List of ASI comparison results."
+  algorithmComparison(
+    "One or more of the built-in ASI algorithms."
+    algorithms: [ASIAlgorithm],
+    "One or more of custom ASI algorithms."
+    customAlgorithms: [CustomASIAlgorithm]
+  ): [AlgorithmComparison]
+  "List of sequence reads distinguished by genes."
+  allGeneSequenceReads(
+    "Genes to be included in the results"
+    includeGenes: [EnumGene] = [PR, RT, IN]
+  ): [GeneSequenceReads]
+  "Unaligned sequence consensus assembled from codon reads and untranslated regions. Ambiguous nucleotides are included."
+  assembledConsensus: String
+  "Unaligned sequence consensus assembled from codon reads and untranslated regions. Only unambiguous nucleotides are included."
+  assembledUnambiguousConsensus: String
+  "Available genes found in the sequence reads."
+  availableGenes: [Gene]
+  "The best matching subtype."
+  bestMatchingSubtype: HIVBoundSubtype
+  "Codon reads coverage."
+  codonReadsCoverage(
+    "Genes to be included in the results"
+    includeGenes: [EnumGene] = [PR, RT, IN]
+  ): [OneCodonReadsCoverage]
+  "Cutoff key points showing the interaction between and the effection of different configuration of the cutoff arguments `maxMixtureRate` and `minPrevalence`."
+  cutoffKeyPoints: [CutoffKeyPoint]
+  "Algorithm suggested minimal prevalence cutoff. This cutoff is looser and may include more problematic mutations."
+  cutoffSuggestionLooserLimit: Float
+  "Algorithm suggested minimal prevalence cutoff. This cutoff is stricter and include less problematic mutations."
+  cutoffSuggestionStricterLimit: Float
+  "List of drug resistance results by genes."
+  drugResistance(
+    "One of the built-in ASI algorithms."
+    algorithm: ASIAlgorithm = HIVDB_10_2,
+    "Genes to be included in the results"
+    includeGenes: [EnumGene] = [PR, RT, IN]
+  ): [DrugResistance]
+  "Histogram data for sequence reads."
+  histogram(
+    "Aggregation option."
+    aggregatesBy: EnumSequenceReadsHistogramAggregatesOption = Position,
+    "Bin ticks wanted in this histogram. (either `numBins` or `binTicks` must be provided; at most 200 bins)"
+    binTicks: [Float] = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2],
+    "Generate cumulative histogram data instead."
+    cumulative: Boolean = true,
+    "Number of bins wanted in this histogram. (either `numBins` or `binTicks` must be provided; at most 200 bins)"
+    numBins: Int,
+    "Percent lower limit of filtering codon reads (range: 0-100)."
+    pcntLowerLimit: Float = 0.001,
+    "Percent lower limit of filtering codon reads (range: 0-100)."
+    pcntUpperLimit: Float = 0.2
+  ): SequenceReadsHistogram
+  "Histogram data for sequence reads."
+  histogramByCodonReads(
+    "Aggregation option."
+    aggregatesBy: EnumSequenceReadsHistogramAggregatesOption = Position,
+    "Codon count cutoffs wanted in this histogram."
+    codonReadsCutoffs: [Long] = [16, 32, 64, 128, 256, 512, 1024, 2048]
+  ): SequenceReadsHistogramByCodonReads
+  "Position codon reads in this gene sequence (json formated)."
+  internalJsonCodonReadsCoverage(
+    "Genes to be included in the results"
+    includeGenes: [EnumGene] = [PR, RT, IN]
+  ): String
+  "Maximum allowed mixture percentage specified by input."
+  maxMixtureRate: Float
+  "The minimal codon count cutoff applied on this sequence."
+  minCodonReads: Long
+  "The minimal read depth for each position of the sequence reads."
+  minPositionReads: Long
+  "The input minimal prevalence cutoff applied on this sequence."
+  minPrevalence: Float
+  "Post-filter nucleotide mixture percentage."
+  mixtureRate: Float
+  "Number of mutations without counting unsequenced regions and multiple continuous deletions"
+  mutationCount: Int
+  "List of mutation prevalence results."
+  mutationPrevalences(
+    "Genes to be included in the results"
+    includeGenes: [EnumGene] = [PR, RT, IN]
+  ): [BoundMutationPrevalence]
+  "All mutations found in the sequence reads."
+  mutations(
+    "List of possible mutation strings that should be included in this query if presented. Gene need to be prepend if the gene is not able to be inferred from the context."
+    customList: [String],
+    "Specify a drug class for filtering the mutation set."
+    drugClass: DrugClassEnum,
+    "List of filter options for the mutation set."
+    filterOptions: [MutationSetFilterOption],
+    "Specify a gene/genes for filtering the mutation set."
+    includeGenes: [EnumGene] = [PR, RT, IN],
+    "Specify a mutation type for filtering the mutation set."
+    mutationType: MutationType
+  ): [Mutation]
+  "Name of this sequence."
+  name: String
+  "Descriptive statistics of read depth for all positions."
+  readDepthStats: DescriptiveStatistics
+  "Descriptive statistics of read depth for drug resistance positions."
+  readDepthStatsDRP: DescriptiveStatistics
+  "Strain of this sequence."
+  strain: Strain
+  "List of HIV1 groups or subtypes, or HIV species. Sorted by the similarity from most to least."
+  subtypes(
+    "Fetch only the first nth closest subtypes. Default to 2."
+    first: Int = 2
+  ): [HIVBoundSubtype]
+  "Number of unusual mutations without counting unsequenced regions and multiple continuous deletions"
+  unusualMutationCount: Int
+  "Validation results for the sequence reads."
+  validationResults(
+    "Genes to be included in the results"
+    includeGenes: [EnumGene] = [PR, RT, IN]
+  ): [ValidationResult]
+}
+
+"Histogram data for sequence reads."
+type SequenceReadsHistogram {
+  "APOBEC DRM sites histogram data."
+  apobecDrmSites: [SequenceReadsHistogramBin]
+  "APOBEC sites histogram data."
+  apobecSites: [SequenceReadsHistogramBin]
+  "Sites with drug resistance mutations histogram data."
+  drmSites: [SequenceReadsHistogramBin]
+  "Total number of positions."
+  numPositions: Int
+  "Stop codon sites histogram data."
+  stopCodonSites: [SequenceReadsHistogramBin]
+  "Unusual & APOBEC sites histogram data."
+  unusualApobecSites: [SequenceReadsHistogramBin]
+  "Unusual & Non-APOBEC sites histogram data."
+  unusualNonApobecSites: [SequenceReadsHistogramBin]
+  "Unusual sites histogram data."
+  unusualSites: [SequenceReadsHistogramBin]
+  "Usual sites histogram data."
+  usualSites: [SequenceReadsHistogramBin]
+  "Usual sites histogram data. This attribute allows to specify the group of treatment and subtype."
+  usualSitesBy(
+    "Specify subtype group."
+    subtype: String = "all",
+    "Specify treatment group."
+    treatment: String = "all"
+  ): [SequenceReadsHistogramBin]
+}
+
+"A single bin data of the histogram."
+type SequenceReadsHistogramBin {
+  "Total count (Y axis) of this bin."
+  count: Int
+  "Percent start (X axis) of this bin."
+  percentStart: Float
+  "Percent stop (X axis) of this bin."
+  percentStop: Float
+}
+
+"Histogram data for sequence reads."
+type SequenceReadsHistogramByCodonReads {
+  "APOBEC DRM sites histogram data."
+  apobecDrmSites: [SequenceReadsHistogramByCodonReadsBin]
+  "APOBEC sites histogram data."
+  apobecSites: [SequenceReadsHistogramByCodonReadsBin]
+  "Sites with drug resistance mutations histogram data."
+  drmSites: [SequenceReadsHistogramByCodonReadsBin]
+  "Total number of positions."
+  numPositions: Int
+  "Stop codon sites histogram data."
+  stopCodonSites: [SequenceReadsHistogramByCodonReadsBin]
+  "Unusual & APOBEC sites histogram data."
+  unusualApobecSites: [SequenceReadsHistogramByCodonReadsBin]
+  "Unusual & Non-APOBEC sites histogram data."
+  unusualNonApobecSites: [SequenceReadsHistogramByCodonReadsBin]
+  "Unusual sites histogram data."
+  unusualSites: [SequenceReadsHistogramByCodonReadsBin]
+  "Usual sites histogram data."
+  usualSites: [SequenceReadsHistogramByCodonReadsBin]
+}
+
+"A single bin data of the histogram."
+type SequenceReadsHistogramByCodonReadsBin {
+  "Total count (Y axis) of this bin."
+  count: Int
+  "Codon count cutoff (minimal) of this bin."
+  cutoff: Long
+}
+
+"Version of Sierra."
+type SierraVersion {
+  "Publish date of this version."
+  publishDate: String
+  "Version text."
+  text: String
+}
+
+"Virus strain."
+type Strain {
+  "Full name of this strain."
+  display: String
+  "Short name of this strain."
+  name: String
+}
+
+"Unaligned sequence."
+type UnalignedSequenceOutput {
+  "Hex MD5 value of the sequence."
+  MD5: String
+  "Hex SHA512 value of the sequence."
+  SHA512: String
+  "Name of the sequence."
+  header: String
+  "The sequence itself as a string."
+  sequence: String
+}
+
+"An unsequenced region"
+type UnsequencedRegion {
+  "Where the unsequenced region ended"
+  posEnd: Long
+  "Where the unsequenced region started"
+  posStart: Long
+  "Amino acid size of the unsequenced region"
+  size: Long
+}
+
+"A set of unsequenced regions"
+type UnsequencedRegions {
+  "The object contains regions for this gene."
+  gene: Gene
+  "The individual unsequenced regions."
+  regions: [UnsequencedRegion]
+  "Total size of all unsequenced regions."
+  size: Long
+}
+
+"Validation result for sequence or mutation list."
+type ValidationResult {
+  "The level of this validation result."
+  level: ValidationLevel
+  "Description of this validation result."
+  message: String
+}
+
+type Viewer {
+  "Current Sierra program version."
+  currentProgramVersion: SierraVersion
+  "Current HIVDB algorithm version."
+  currentVersion: DrugResistanceAlgorithm
+  "List all supported genes."
+  genes(
+    "Genes to be requested."
+    names: [EnumGene]
+  ): [Gene]
+  "List all supported virus subtypes by mutation prevalence."
+  mutationPrevalenceSubtypes: [MutationPrevalenceSubtype]
+  "Analyze a list of mutations belong to a single sequence and output result."
+  mutationsAnalysis(
+    "Mutations to be analyzed."
+    mutations: [String]
+  ): MutationsAnalysis
+  """
+  Analyze mutation patterns (multiple lists of mutations) and output result.
+  The output list will be in the same order as the input list.
+  """
+  patternAnalysis(
+    "Optional name for each mutation set. Length must be same to patterns."
+    patternNames: [String],
+    "Lists of mutations to be analyzed."
+    patterns: [[String]]
+  ): [MutationsAnalysis]
+  "Analyze sequences and output results."
+  sequenceAnalysis(
+    "Sequences to be analyzed."
+    sequences: [UnalignedSequenceInput]
+  ): [SequenceAnalysis]
+  "Analyze sequence reads and output results."
+  sequenceReadsAnalysis(
+    "Sequence reads to be analyzed."
+    sequenceReads: [SequenceReadsInput]
+  ): [SequenceReadsAnalysis]
+}
+
+"ASI algorithm."
+enum ASIAlgorithm {
+  ANRS_26
+  ANRS_27
+  ANRS_27stanford2
+  ANRS_28
+  ANRS_29
+  ANRS_30
+  ANRS_31
+  ANRS_32
+  ANRS_33
+  ANRS_34
+  HIVDB_10_0
+  HIVDB_10_0p1
+  HIVDB_10_1
+  HIVDB_10_2
+  HIVDB_6_1_0F
+  HIVDB_6_1_1F
+  HIVDB_6_2_0
+  HIVDB_6_3
+  HIVDB_6_3_1
+  HIVDB_7_0
+  HIVDB_7_10
+  HIVDB_7_5
+  HIVDB_7_6
+  HIVDB_7_8
+  HIVDB_7_9
+  HIVDB_8_0
+  HIVDB_8_0_1
+  HIVDB_8_1
+  HIVDB_8_1_1
+  HIVDB_8_2
+  HIVDB_8_3
+  HIVDB_8_4
+  HIVDB_8_5
+  HIVDB_8_6
+  HIVDB_8_6_1
+  HIVDB_8_7
+  HIVDB_8_8
+  HIVDB_8_9
+  HIVDB_8_9p1
+  HIVDB_9_0
+  HIVDB_9_1
+  HIVDB_9_2
+  HIVDB_9_3
+  HIVDB_9_4
+  HIVDB_9_4_1
+  HIVDB_9_5_0
+  HIVDB_9_5_1
+  HIVDB_9_6
+  HIVDB_9_7
+  HIVDB_9_8
+  Rega_10_0
+  Rega_9_1
+}
+
+"Comment type."
+enum CommentType {
+  Accessory
+  Dosage
+  Major
+  NNRTI
+  NRTI
+  Other
+  Uncertain
+}
+
+enum DrugClassEnum {
+  CAI
+  INSTI
+  NNRTI
+  NRTI
+  PI
+}
+
+enum DrugEnum {
+  ABC
+  ATV
+  AZT
+  BIC
+  CAB
+  D4T
+  DDI
+  DOR
+  DPV
+  DRV
+  DTG
+  EFV
+  ETR
+  EVG
+  FPV
+  FTC
+  IDV
+  ISL
+  LEN
+  LMV
+  LPV
+  NFV
+  NVP
+  RAL
+  RPV
+  SQV
+  TDF
+  TPV
+}
+
+enum EnumGene {
+  CA
+  IN
+  PR
+  RT
+  env
+  gag
+  nef
+  pol
+  rev
+  tat
+  vif
+  vpr
+  vpu
+}
+
+enum EnumSequenceReadsHistogramAggregatesOption {
+  AminoAcid
+  Codon
+  Position
+}
+
+"Classification level of genotypes: species, group or subtype."
+enum HIVClassificationLevel {
+  CRF
+  GROUP
+  SPECIES
+  SUBSUBTYPE
+  SUBTYPE
+}
+
+"Filter option for mutation set."
+enum MutationSetFilterOption {
+  "List all highly-ambiguous (HBDVN) mutations."
+  AMBIGUOUS
+  "List only mutations which are APOBEC-mediated G-to-A hypermutation."
+  APOBEC
+  "List only drug resistance mutations which are APOBEC-mediated G-to-A hypermutation."
+  APOBEC_DRM
+  "Accept a custom list of mutations and find the intersects."
+  CUSTOMLIST
+  DELETION
+  "List only mutations which are drug resistance mutation (DRM)."
+  DRM
+  "List all mutations at DRM positions (no need to be DRMs)."
+  DRP
+  "Use `includeGenes=IN instead."
+  GENE_IN
+  "Use `includeGenes=PR instead."
+  GENE_PR
+  "Use `includeGenes=RT instead."
+  GENE_RT
+  INSERTION
+  "List only mutations which are INSTI DRM."
+  INSTI_DRM @deprecated(reason : "Use combination of `drugClass=INSTI` and `filterOptions=DRM` instead.")
+  "List only mutations which are INSTI SDRM."
+  INSTI_SDRM @deprecated(reason : "Use combination of `drugClass=INSTI` and `filterOptions=SDRM` instead.")
+  "List only mutations which are INSTI TSM."
+  INSTI_TSM @deprecated(reason : "Use combination of `drugClass=INSTI` and `filterOptions=TSM` instead.")
+  "List only mutations which are NNRTI DRM."
+  NNRTI_DRM @deprecated(reason : "Use combination of `drugClass=NNRTI` and `filterOptions=DRM` instead.")
+  "List only mutations which are NNRTI SDRM."
+  NNRTI_SDRM @deprecated(reason : "Use combination of `drugClass=NNRTI` and `filterOptions=SDRM` instead.")
+  "List only mutations which are NNRTI TSM."
+  NNRTI_TSM @deprecated(reason : "Use combination of `drugClass=NNRTI` and `filterOptions=TSM` instead.")
+  "List only mutations which are NRTI DRM."
+  NRTI_DRM @deprecated(reason : "Use combination of `drugClass=NRTI` and `filterOptions=DRM` instead.")
+  "List only mutations which are NRTI SDRM."
+  NRTI_SDRM @deprecated(reason : "Use combination of `drugClass=NRTI` and `filterOptions=SDRM` instead.")
+  "List only mutations which are NRTI TSM."
+  NRTI_TSM @deprecated(reason : "Use combination of `drugClass=NRTI` and `filterOptions=TSM` instead.")
+  "List only mutations which are PI DRM."
+  PI_DRM @deprecated(reason : "Use combination of `drugClass=PI` and `filterOptions=DRM` instead.")
+  "List only mutations which are PI SDRM."
+  PI_SDRM @deprecated(reason : "Use combination of `drugClass=PI` and `filterOptions=SDRM` instead.")
+  "List only mutations which are PI TSM."
+  PI_TSM @deprecated(reason : "Use combination of `drugClass=PI` and `filterOptions=TSM` instead.")
+  "List only mutations which are surveillance drug resistance mutations (SDRM)."
+  SDRM
+  "Remove all unsequenced positions."
+  SEQUENCED_ONLY
+  "List only mutations with stop codon(s)."
+  STOPCODON
+  "List only mutations which are treatment-selected mutations (TSM)."
+  TSM
+  "Use `mutationType=Accessory` instead."
+  TYPE_ACCESSORY
+  "Use `mutationType=Major` instead."
+  TYPE_MAJOR
+  "Use `mutationType=NNRTI` instead."
+  TYPE_NNRTI
+  "Use `mutationType=NRTI` instead."
+  TYPE_NRTI
+  "Use `mutationType=Other` instead."
+  TYPE_OTHER
+  UNUSUAL
+  "List only mutations which are not drug resistance mutation (DRM)."
+  notDRM
+  "List only mutations which are not sruveillance drug resistance mutation (SDRM)."
+  notSDRM
+  "List only mutations which are not treatment-selected mutations (TSM)."
+  notTSM
+}
+
+"Mutation type."
+enum MutationType {
+  Accessory
+  Major
+  NNRTI
+  NRTI
+  Other
+}
+
+"Three steps of resistance level."
+enum SIR {
+  "Intermediate level."
+  I
+  "Resistance level."
+  R
+  "Susceptible level."
+  S
+  "Unknown level."
+  U
+}
+
+enum StrainEnum {
+  HIV1
+}
+
+"SubtypeName"
+enum Subtype {
+  A1
+  A2
+  A3
+  A4
+  A6
+  A7
+  A8
+  B
+  C
+  D
+  F
+  F2
+  G
+  H
+  J
+  K
+  N
+  O
+  P
+  U
+  X01
+  X02
+  X03
+  X04
+  X05
+  X06
+  X07
+  X08
+  X09
+  X10
+  X11
+  X12
+  X13
+  X14
+  X15
+  X16
+  X17
+  X18
+  X19
+  X20
+  X21
+  X22
+  X23
+  X24
+  X25
+  X26
+  X27
+  X28
+  X29
+  X30
+  X31
+  X32
+  X33
+  X34
+  X35
+  X36
+  X37
+  X38
+  X39
+  X40
+  X41
+  X42
+  X43
+  X44
+  X45
+  X46
+  X47
+  X48
+  X49
+  X50
+  X51
+  X52
+  X53
+  X54
+  X55
+  X56
+  X57
+  X58
+  X59
+  X60
+  X61
+  X62
+  X63
+  X64
+  X65
+  X67
+  X68
+  X69
+  X70
+  X71
+  X72
+  X73
+  X74
+  X77
+  X78
+  X82
+  X83
+  X85
+  X86
+  X87
+}
+
+"Level for validation result."
+enum ValidationLevel {
+  CRITICAL
+  NOTE
+  OK
+  SEVERE_WARNING
+  WARNING
+}
+
+"Built-in Char as Character"
+scalar Char
+
+"Long type"
+scalar Long
+
+input CustomASIAlgorithm {
+  "Algorithm name."
+  name: String
+  "ASI XML data."
+  xml: String
+}
+
+"A single codon reads."
+input OneCodonReadsInput {
+  "The triplet codon. Insertion should be append to the triplet NAs directly. Deletion should use '-'."
+  codon: String
+  "Number of reads for this codon."
+  reads: Long
+}
+
+"Codon reads at a single position."
+input PositionCodonReadsInput {
+  "All codon reads at this position."
+  allCodonReads: [OneCodonReadsInput]
+  "Gene of this position."
+  gene: EnumGene
+  "Codon/amino acid position (1-based). Reads at positions outside of the gene are ignored."
+  position: Int
+  "Total reads at this position. The field will be automatically calculated from `allCodonReads` if it's absent."
+  totalReads: Long = -1
+}
+
+input SequenceReadsInput {
+  "List of all reads belong to this sequence."
+  allReads: [PositionCodonReadsInput]
+  "The maximum allowed mixture percentage cutoff. Default to one if this field was left empty or had a negative number specified. Valid value ranges from 0 to 1."
+  maxMixtureRate: Float = 1.0
+  "The minimal read depth for **codons**. Default to one if this field was left empty or had a negative number specified."
+  minCodonReads: Long = 1
+  "The minimal read depth for **positions**. Default to one if this field was left empty or had a negative number specified."
+  minPositionReads: Long = 1
+  "The minimal prevalence cutoff to apply on each **codon**. Default to zero if this field was left empty or had a negative number specified. Valid value ranges from 0 to 1."
+  minPrevalence: Float = 0.0
+  "An identifiable name for identifying the result from the returning list."
+  name: String
+  "Strain of this sequence."
+  strain: StrainEnum
+  "Optional consensus information of untranslated regions to be added in assembled consensus sequence."
+  untranslatedRegions: [UntranslatedRegionInput]
+}
+
+"Unaligned sequence Input Type."
+input UnalignedSequenceInput {
+  "Name of the sequence."
+  header: String
+  "The sequence itself as a string."
+  sequence: String
+}
+
+"Optional untranslated region data."
+input UntranslatedRegionInput {
+  "NA Consensus of this untranslated region."
+  consensus: String
+  "Name of untranslated region."
+  name: String
+  "Absolute position (1-based) where this untranslated region ended. The region is ignored if it exceeds the reference genome."
+  refEnd: Long
+  "Absolute position (1-based) where this untranslated region started. The region is ignored if it exceeds the reference genome."
+  refStart: Long
+}

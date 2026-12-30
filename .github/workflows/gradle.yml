@@ -6,12 +6,6 @@ on:
   pull_request:
     branches: [ main ]
   workflow_dispatch:
-    inputs:
-      enable_regression_test:
-        description: 'Run slow regression tests'
-        required: false
-        type: boolean
-        default: false
 
 jobs:
   build:
@@ -27,8 +21,5 @@ jobs:
       run: chmod +x gradlew
     - name: Build with Gradle
       run: ./gradlew assemble
-    - name: Run tests
-      run: ./gradlew test
-    - name: Run regression tests
-      if: ${{ github.event.inputs.enable_regression_test == 'true' }}
+    - name: Run all tests, including the regression tests
       run: ./gradlew test -PenableRegressionTest

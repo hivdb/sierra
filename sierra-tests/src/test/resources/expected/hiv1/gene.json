@@ -1,0 +1,2168 @@
+{
+  "data": {
+    "genes": [
+      {
+        "nameWithStrain": "HIV1IN",
+        "name": "IN",
+        "strain": {
+          "name": "HIV1",
+          "display": "HIV-1"
+        },
+        "refSequence": "FLDGIDKAQEEHEKYHSNWRAMASDFNLPPVVAKEIVASCDKCQLKGEAMHGQVDCSPGIWQLDCTHLEGKIILVAVHVASGYIEAEVIPAETGQETAYFLLKLAGRWPVKTIHTDNGSNFTSTTVKAACWWAGIKQEFGIPYNPQSQGVVESMNKELKKIIGQVRDQAEHLKTAVQMAVFIHNFKRKGGIGGYSAGERIVDIIATDIQTKELQKQITKIQNFRVYYRDSRDPLWKGPAKLLWKGEGAVVIQDNSDIKVVPRRKAKIIRDYGKQMAGDDCVASRQDED",
+        "reference": "FLDGIDKAQEEHEKYHSNWRAMASDFNLPPVVAKEIVASCDKCQLKGEAMHGQVDCSPGIWQLDCTHLEGKIILVAVHVASGYIEAEVIPAETGQETAYFLLKLAGRWPVKTIHTDNGSNFTSTTVKAACWWAGIKQEFGIPYNPQSQGVVESMNKELKKIIGQVRDQAEHLKTAVQMAVFIHNFKRKGGIGGYSAGERIVDIIATDIQTKELQKQITKIQNFRVYYRDSRDPLWKGPAKLLWKGEGAVVIQDNSDIKVVPRRKAKIIRDYGKQMAGDDCVASRQDED",
+        "consensus": "FLDGIDKAQEEHEKYHSNWRAMASDFNLPPVVAKEIVASCDKCQLKGEAMHGQVDCSPGIWQLDCTHLEGKIILVAVHVASGYIEAEVIPAETGQETAYFLLKLAGRWPVKTIHTDNGSNFTSTTVKAACWWAGIKQEFGIPYNPQSQGVVESMNKELKKIIGQVRDQAEHLKTAVQMAVFIHNFKRKGGIGGYSAGERIVDIIATDIQTKELQKQITKIQNFRVYYRDSRDPLWKGPAKLLWKGEGAVVIQDNSDIKVVPRRKAKIIRDYGKQMAGDDCVASRQDED",
+        "length": 288,
+        "AASize": 288,
+        "NASize": 864,
+        "drugClasses": [
+          {
+            "name": "INSTI",
+            "fullName": "Integrase Strand Transfer Inhibitor",
+            "drugs": [
+              {
+                "name": "BIC",
+                "displayAbbr": "BIC",
+                "fullName": "bictegravir",
+                "drugClass": {
+                  "name": "INSTI"
+                }
+              },
+              {
+                "name": "CAB",
+                "displayAbbr": "CAB",
+                "fullName": "cabotegravir",
+                "drugClass": {
+                  "name": "INSTI"
+                }
+              },
+              {
+                "name": "DTG",
+                "displayAbbr": "DTG",
+                "fullName": "dolutegravir",
+                "drugClass": {
+                  "name": "INSTI"
+                }
+              },
+              {
+                "name": "EVG",
+                "displayAbbr": "EVG",
+                "fullName": "elvitegravir",
+                "drugClass": {
+                  "name": "INSTI"
+                }
+              },
+              {
+                "name": "RAL",
+                "displayAbbr": "RAL",
+                "fullName": "raltegravir",
+                "drugClass": {
+                  "name": "INSTI"
+                }
+              }
+            ],
+            "gene": null,
+            "drugResistMutations": [
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "A",
+                "consensus": "A",
+                "position": 49,
+                "displayAAs": "G",
+                "AAs": "G",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "G"
+                ],
+                "AAChars": [
+                  "G"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Accessory"
+                ],
+                "primaryType": "Accessory",
+                "comments": [
+                  {
+                    "name": "IN49G",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Accessory",
+                    "text": "A49G is a nonpolymorphic mutation that is selected in PWH receiving DTG nearly always in combination with R263K. There are few data on how it impacts INSTI susceptibility.",
+                    "triggeredAAs": "G",
+                    "boundMutation": {
+                      "text": "A49G"
+                    },
+                    "highlightText": [
+                      "A49G"
+                    ]
+                  }
+                ],
+                "text": "A49G",
+                "shortText": "A49G",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "H",
+                "consensus": "H",
+                "position": 51,
+                "displayAAs": "Y",
+                "AAs": "Y",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "Y"
+                ],
+                "AAChars": [
+                  "Y"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": {
+                  "name": "INSTI"
+                },
+                "types": [
+                  "Accessory"
+                ],
+                "primaryType": "Accessory",
+                "comments": [
+                  {
+                    "name": "IN51Y",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Accessory",
+                    "text": "H51Y is an uncommon nonpolymorphic accessory mutation selected in vitro by EVG, DTG, and CAB. Alone, it reduces EVG susceptibility by 2-3-fold but alone does not appear to reduce susceptibility to any of the other INSTIs.",
+                    "triggeredAAs": "Y",
+                    "boundMutation": {
+                      "text": "H51Y"
+                    },
+                    "highlightText": [
+                      "H51Y"
+                    ]
+                  }
+                ],
+                "text": "H51Y",
+                "shortText": "H51Y",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "T",
+                "consensus": "T",
+                "position": 66,
+                "displayAAs": "AIK",
+                "AAs": "AIK",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "A",
+                  "I",
+                  "K"
+                ],
+                "AAChars": [
+                  "A",
+                  "I",
+                  "K"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": true,
+                "SDRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "TSMDrugClass": {
+                  "name": "INSTI"
+                },
+                "types": [
+                  "Major",
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [
+                  {
+                    "name": "IN66AI",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "T66A/I are nonpolymorphic mutations selected by DTG usually in combination with G118R. They were previously selected by RAL and EVG. T66A/I reduce EVG susceptibility 5-10-fold but have minimal effect on other INSTIs.",
+                    "triggeredAAs": "AI",
+                    "boundMutation": {
+                      "text": "T66AI"
+                    },
+                    "highlightText": [
+                      "T66AI"
+                    ]
+                  },
+                  {
+                    "name": "IN66K",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "T66K is an uncommon non-polymorphic INSTI-selected mutation. It is associated with high-level EVG resistance, intermediate/high-level RAL resistance, and low-level DTG and CAB resistance. Its effect on BIC is not known.",
+                    "triggeredAAs": "K",
+                    "boundMutation": {
+                      "text": "T66K"
+                    },
+                    "highlightText": [
+                      "T66K"
+                    ]
+                  }
+                ],
+                "text": "T66AIK",
+                "shortText": "T66AIK",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "L",
+                "consensus": "L",
+                "position": 74,
+                "displayAAs": "FIM",
+                "AAs": "FIM",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "F",
+                  "I",
+                  "M"
+                ],
+                "AAChars": [
+                  "F",
+                  "I",
+                  "M"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Accessory"
+                ],
+                "primaryType": "Accessory",
+                "comments": [
+                  {
+                    "name": "IN74F",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Accessory",
+                    "text": "L74F is an extremely rare nonpolymorphic mutation. In combination with V75I and either N155H or G140S plus Q148H it reduces susceptibility to DTG and CAB.",
+                    "triggeredAAs": "F",
+                    "boundMutation": {
+                      "text": "L74F"
+                    },
+                    "highlightText": [
+                      "L74F"
+                    ]
+                  },
+                  {
+                    "name": "IN74I",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Accessory",
+                    "text": "L74I is a highly polymorphic variant, occurring in 3%–16% of viruses depending on subtype. It is the consensus amino acid in subtype A6. In contrast to L74M, L74I is not enriched in INSTI-experienced individuals compared with INSTI-naïve individuals. In the ATLAS and FLAIR trials, the presence of subtype A6 and L74I at baseline was associated with a higher risk of VF on long-acting CAB/RPV, with 11/180 (6%) participants experiencing VF. However, it remains unclear whether this risk was driven by L74I, some other aspect of the A6 sequence, or by trial-site factors specific to the regions where subtype A6 viruses predominated. L74I has not been shown to reduce in vitro susceptibility to any integrase inhibitor, either alone or in combination with other DRMs.",
+                    "triggeredAAs": "I",
+                    "boundMutation": {
+                      "text": "L74I"
+                    },
+                    "highlightText": [
+                      "L74I"
+                    ]
+                  },
+                  {
+                    "name": "IN74M",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Accessory",
+                    "text": "L74M is a common polymorphic INSTI-resistance mutation. It has a prevalence between 1% and 5% among INSTI-naïve persons depending on subtype. It appears to be selected by each of the INSTIs. Alone it does not reduce INSTI susceptibility. However, in combination with other INSTI-resistance mutations, it contributes reduced susceptibility to each of the INSTIs.",
+                    "triggeredAAs": "M",
+                    "boundMutation": {
+                      "text": "L74M"
+                    },
+                    "highlightText": [
+                      "L74M"
+                    ]
+                  }
+                ],
+                "text": "L74FIM",
+                "shortText": "L74FIM",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "V",
+                "consensus": "V",
+                "position": 75,
+                "displayAAs": "AI",
+                "AAs": "AI",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "A",
+                  "I"
+                ],
+                "AAChars": [
+                  "A",
+                  "I"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Accessory"
+                ],
+                "primaryType": "Accessory",
+                "comments": [
+                  {
+                    "name": "IN75IA",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Accessory",
+                    "text": "V75 is a nonpolymorphic position. V75I has been selected in vitro by EVG and DTG. V75I has been selected in 0.5% to 1% of PWH receiving RAL and rarely in PWH with VF on DTG for whom sequences were available. V75I plus L74F has been reported to reduce susceptibility to DTG and CAB. V75A has been selected in vitro by CAB. V75A has rarely been selected during INSTI therapy and its effect on INSTI susceptibility is not known.",
+                    "triggeredAAs": "AI",
+                    "boundMutation": {
+                      "text": "V75AI"
+                    },
+                    "highlightText": [
+                      "V75AI"
+                    ]
+                  }
+                ],
+                "text": "V75AI",
+                "shortText": "V75AI",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "E",
+                "consensus": "E",
+                "position": 92,
+                "displayAAs": "GQV",
+                "AAs": "GQV",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "G",
+                  "Q",
+                  "V"
+                ],
+                "AAChars": [
+                  "G",
+                  "Q",
+                  "V"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": true,
+                "SDRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "TSMDrugClass": {
+                  "name": "INSTI"
+                },
+                "types": [
+                  "Major",
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [
+                  {
+                    "name": "IN92GV",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "E92G/V are rare nonpolymorphic mutations that reduce EVG susceptibility \u003e\u003d10-fold but do not appear to reduce susceptibility to other INSTIs.",
+                    "triggeredAAs": "GV",
+                    "boundMutation": {
+                      "text": "E92GV"
+                    },
+                    "highlightText": [
+                      "E92GV"
+                    ]
+                  },
+                  {
+                    "name": "IN92Q",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "E92Q is a common non-polymorphic mutation selected in persons receiving RAL and EVG. It reduces RAL susceptibility 5 to 10-fold and EVG susceptibility ~30-fold. It does not reduce susceptibility to BIC, CAB, and DTG.",
+                    "triggeredAAs": "Q",
+                    "boundMutation": {
+                      "text": "E92Q"
+                    },
+                    "highlightText": [
+                      "E92Q"
+                    ]
+                  }
+                ],
+                "text": "E92GQV",
+                "shortText": "E92GQV",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "Q",
+                "consensus": "Q",
+                "position": 95,
+                "displayAAs": "K",
+                "AAs": "K",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "K"
+                ],
+                "AAChars": [
+                  "K"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": {
+                  "name": "INSTI"
+                },
+                "types": [
+                  "Accessory"
+                ],
+                "primaryType": "Accessory",
+                "comments": [
+                  {
+                    "name": "IN95K",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Accessory",
+                    "text": "Q95K is a relatively nonpolymorphic accessory mutation that is weakly selected by RAL, EVG, and DTG in combination with other INSTI-resistance mutations. Alone, it has little effect on INSTI susceptibility.",
+                    "triggeredAAs": "K",
+                    "boundMutation": {
+                      "text": "Q95K"
+                    },
+                    "highlightText": [
+                      "Q95K"
+                    ]
+                  }
+                ],
+                "text": "Q95K",
+                "shortText": "Q95K",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "T",
+                "consensus": "T",
+                "position": 97,
+                "displayAAs": "A",
+                "AAs": "A",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "A"
+                ],
+                "AAChars": [
+                  "A"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Accessory"
+                ],
+                "primaryType": "Accessory",
+                "comments": [
+                  {
+                    "name": "IN97A",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Accessory",
+                    "text": "T97A is a polymorphic INSTI-selected mutation that, depending on subtype, occurs in 1% to 5% of viruses from untreated persons. Alone, it has minimal effects on INSTI susceptibility but in combination with other major resistance mutations, it synergistically reduces susceptibility to each of the INSTIs.",
+                    "triggeredAAs": "A",
+                    "boundMutation": {
+                      "text": "T97A"
+                    },
+                    "highlightText": [
+                      "T97A"
+                    ]
+                  }
+                ],
+                "text": "T97A",
+                "shortText": "T97A",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "G",
+                "consensus": "G",
+                "position": 118,
+                "displayAAs": "R",
+                "AAs": "R",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "R"
+                ],
+                "AAChars": [
+                  "R"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": true,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": true,
+                "SDRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [
+                  {
+                    "name": "IN118R",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "G118R is a nonpolymorphic mutation reported in a significant proportion of persons with VF and emergent HIVDR in persons receiving a DTG-containing regimen. It has occasionally been reported in persons receiving other INSTIs. It is associated with an approximately 9-fold reduced susceptibility to DTG and CAB and 3 fold reduced susceptibility to BIC.",
+                    "triggeredAAs": "R",
+                    "boundMutation": {
+                      "text": "G118R"
+                    },
+                    "highlightText": [
+                      "G118R"
+                    ]
+                  }
+                ],
+                "text": "G118R",
+                "shortText": "G118R",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "F",
+                "consensus": "F",
+                "position": 121,
+                "displayAAs": "CY",
+                "AAs": "CY",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "C",
+                  "Y"
+                ],
+                "AAChars": [
+                  "C",
+                  "Y"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": true,
+                "SDRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "TSMDrugClass": {
+                  "name": "INSTI"
+                },
+                "types": [
+                  "Major",
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [
+                  {
+                    "name": "IN121C",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "F121C is an extremely rare mutation. Preliminary data suggests it may confers high level phenotypic resistance to RAL, EVG, and possibly CAB.",
+                    "triggeredAAs": "C",
+                    "boundMutation": {
+                      "text": "F121C"
+                    },
+                    "highlightText": [
+                      "F121C"
+                    ]
+                  },
+                  {
+                    "name": "IN121Y",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "F121Y is a rare nonpolymorphic mutation selected primarily by RAL. It is associated with \u003e10-fold reduced susceptibility to RAL but has minimal if any effect on susceptibility to CAB, DTG, and BIC.",
+                    "triggeredAAs": "Y",
+                    "boundMutation": {
+                      "text": "F121Y"
+                    },
+                    "highlightText": [
+                      "F121Y"
+                    ]
+                  }
+                ],
+                "text": "F121CY",
+                "shortText": "F121CY",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "T",
+                "consensus": "T",
+                "position": 122,
+                "displayAAs": "N",
+                "AAs": "N",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "N"
+                ],
+                "AAChars": [
+                  "N"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Accessory"
+                ],
+                "primaryType": "Accessory",
+                "comments": [
+                  {
+                    "name": "IN122N",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Accessory",
+                    "text": "T122N is a nonpolymorphic mutation selected in vitro by CAB and rarely in PWH receiving DTG. Based on limited data, it possibly contributes reduced susceptibility to each of the INSTIs in combination with other DRMs.",
+                    "triggeredAAs": "N",
+                    "boundMutation": {
+                      "text": "T122N"
+                    },
+                    "highlightText": [
+                      "T122N"
+                    ]
+                  }
+                ],
+                "text": "T122N",
+                "shortText": "T122N",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "E",
+                "consensus": "E",
+                "position": 138,
+                "displayAAs": "AKT",
+                "AAs": "AKT",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "A",
+                  "K",
+                  "T"
+                ],
+                "AAChars": [
+                  "A",
+                  "K",
+                  "T"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": true,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": true,
+                "SDRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "TSMDrugClass": {
+                  "name": "INSTI"
+                },
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [
+                  {
+                    "name": "IN138KAT",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "E138K/A/T are common nonpolymorphic accessory resistance mutations selected in patients receiving RAL, EVG, CAB, and DTG. Alone they do not reduce INSTI susceptibility. However, they contribute to reduced susceptibility in combination with other mutations particularly those at position 118 and 148.",
+                    "triggeredAAs": "AKT",
+                    "boundMutation": {
+                      "text": "E138AKT"
+                    },
+                    "highlightText": [
+                      "E138AKT"
+                    ]
+                  }
+                ],
+                "text": "E138AKT",
+                "shortText": "E138AKT",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "G",
+                "consensus": "G",
+                "position": 140,
+                "displayAAs": "ACRS",
+                "AAs": "ACRS",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "A",
+                  "C",
+                  "R",
+                  "S"
+                ],
+                "AAChars": [
+                  "A",
+                  "C",
+                  "R",
+                  "S"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": true,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": true,
+                "SDRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "TSMDrugClass": {
+                  "name": "INSTI"
+                },
+                "types": [
+                  "Major",
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [
+                  {
+                    "name": "IN140R",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "G140R is a nonpolymorphic mutation reported in macaques receiving CAB pre-exposure prophylaxis and in one person receiving simplification therapy with RPV/CAB. It has been associated with 7-fold reduced CAB susceptibility in one clinical isolate but not in a site-directed mutant.",
+                    "triggeredAAs": "R",
+                    "boundMutation": {
+                      "text": "G140R"
+                    },
+                    "highlightText": [
+                      "G140R"
+                    ]
+                  },
+                  {
+                    "name": "IN140SAC",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "G140S/A/C are non-polymorphic mutations that usually occur with Q148 mutations. Alone, they have minimal effects on INSTI susceptibility. However, in combination with Q148 mutations they are associated with high-level resistance to RAL and EVG and intermediate reductions in DTG, BIC, and CAB susceptibility.",
+                    "triggeredAAs": "ACS",
+                    "boundMutation": {
+                      "text": "G140ACS"
+                    },
+                    "highlightText": [
+                      "G140ACS"
+                    ]
+                  }
+                ],
+                "text": "G140ACRS",
+                "shortText": "G140ACRS",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "Y",
+                "consensus": "Y",
+                "position": 143,
+                "displayAAs": "X",
+                "AAs": "ACGHKRS",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "X"
+                ],
+                "AAChars": [
+                  "A",
+                  "C",
+                  "G",
+                  "H",
+                  "K",
+                  "R",
+                  "S"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": true,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": false,
+                "DRMDrugClass": null,
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Major",
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [
+                  {
+                    "name": "IN143CRH",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "Y143C/R/H are non-polymorphic mutations associated with high-level RAL resistance. Alone, they have minimal effects on EVG susceptibility. However, they are associated with intermediate reductions in EVG susceptibility when they occur in combination with one or more accessory INSTI-resistance mutations. Y143 mutations do not reduce susceptibility to DTG, BIC, or CAB.",
+                    "triggeredAAs": "CHR",
+                    "boundMutation": {
+                      "text": "Y143CHR"
+                    },
+                    "highlightText": [
+                      "Y143CHR"
+                    ]
+                  },
+                  {
+                    "name": "IN143KGSA",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "Y143K/G/S/A are rare mutations that cause intermediate reductions in RAL susceptibility. When they occur in combination with other accessory mutations, they may also cause low-level reductions in EVG susceptibility.",
+                    "triggeredAAs": "AGKS",
+                    "boundMutation": {
+                      "text": "Y143AGKS"
+                    },
+                    "highlightText": [
+                      "Y143AGKS"
+                    ]
+                  }
+                ],
+                "text": "Y143X",
+                "shortText": "Y143X",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "P",
+                "consensus": "P",
+                "position": 145,
+                "displayAAs": "S",
+                "AAs": "S",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "S"
+                ],
+                "AAChars": [
+                  "S"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [
+                  {
+                    "name": "IN145S",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "P145S is a rare non-polymorphic mutation selected in vitro by EVG and rarely in patients receiving EVG. It causes high-level resistance to EVG but not to any other INSTI.",
+                    "triggeredAAs": "S",
+                    "boundMutation": {
+                      "text": "P145S"
+                    },
+                    "highlightText": [
+                      "P145S"
+                    ]
+                  }
+                ],
+                "text": "P145S",
+                "shortText": "P145S",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "Q",
+                "consensus": "Q",
+                "position": 146,
+                "displayAAs": "ILPR",
+                "AAs": "ILPR",
+                "unusualAAs": "[I]",
+                "displayAAChars": [
+                  "I",
+                  "L",
+                  "P",
+                  "R"
+                ],
+                "AAChars": [
+                  "I",
+                  "L",
+                  "P",
+                  "R"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": true,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Accessory"
+                ],
+                "primaryType": "Accessory",
+                "comments": [
+                  {
+                    "name": "IN146PRLI",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Accessory",
+                    "text": "Q146P/R/L are rare nonpolymorphic mutations that have been selected in vitro by EVG, DTG, BIC, and CAB. Q146I has been associated with high-level resistance to EVG and low-level reduced susceptibility to RAL, DTG, and BIC. Q146P/L have been associated with 5-15-fold reduced EVG susceptibility. Q146P/R/L have been associated with ≤2-fold reduced susceptibility to DTG, CAB, and BIC.",
+                    "triggeredAAs": "ILPR",
+                    "boundMutation": {
+                      "text": "Q146ILPR"
+                    },
+                    "highlightText": [
+                      "Q146ILPR"
+                    ]
+                  }
+                ],
+                "text": "Q146ILPR",
+                "shortText": "Q146ILPR",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "S",
+                "consensus": "S",
+                "position": 147,
+                "displayAAs": "G",
+                "AAs": "G",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "G"
+                ],
+                "AAChars": [
+                  "G"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": true,
+                "SDRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "TSMDrugClass": {
+                  "name": "INSTI"
+                },
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [
+                  {
+                    "name": "IN147G",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "S147G is a nonpolymorphic mutation selected in patients receiving RAL, EVG, and DTG. Alone it reduces EVG susceptibility about 5-fold. It appears to contribute reduced susceptibility to the remaining INSTIs when it occurs in combination with Q148 mutations and N155H.",
+                    "triggeredAAs": "G",
+                    "boundMutation": {
+                      "text": "S147G"
+                    },
+                    "highlightText": [
+                      "S147G"
+                    ]
+                  }
+                ],
+                "text": "S147G",
+                "shortText": "S147G",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "Q",
+                "consensus": "Q",
+                "position": 148,
+                "displayAAs": "HKNR",
+                "AAs": "HKNR",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "H",
+                  "K",
+                  "N",
+                  "R"
+                ],
+                "AAChars": [
+                  "H",
+                  "K",
+                  "N",
+                  "R"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": true,
+                "SDRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "TSMDrugClass": {
+                  "name": "INSTI"
+                },
+                "types": [
+                  "Major",
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [
+                  {
+                    "name": "IN148HKR",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "Q148H/K/R are nonpolymorphic mutations reported in persons receiving RAL, EVG, CAB, and DTG. They nearly always occur in combination with G140A/S or E138K. In this setting they are associated with high-level resistance to RAL, EVG, and CAB, and low-to-intermediate reductions in DTG and BIC susceptibility.",
+                    "triggeredAAs": "HKR",
+                    "boundMutation": {
+                      "text": "Q148HKR"
+                    },
+                    "highlightText": [
+                      "Q148HKR"
+                    ]
+                  },
+                  {
+                    "name": "IN148N",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "Q148N is a very rare INSTI-selected mutation that causes ~3-fold reduced EVG susceptibility and may represent a reversion from Q148H or Q148K.",
+                    "triggeredAAs": "N",
+                    "boundMutation": {
+                      "text": "Q148N"
+                    },
+                    "highlightText": [
+                      "Q148N"
+                    ]
+                  }
+                ],
+                "text": "Q148HKNR",
+                "shortText": "Q148HKNR",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "G",
+                "consensus": "G",
+                "position": 149,
+                "displayAAs": "A",
+                "AAs": "A",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "A"
+                ],
+                "AAChars": [
+                  "A"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Accessory"
+                ],
+                "primaryType": "Accessory",
+                "comments": [
+                  {
+                    "name": "IN149A",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Accessory",
+                    "text": "G149A is an accessory nonpolymorphic mutation that has been reported primarily in combination with G118R or Q148 mutations. It appears to have no effect by itself but in combination with mutations at positions 118 or 148, it contributes reduced susceptibility to DTG, CAB, and BIC.",
+                    "triggeredAAs": "A",
+                    "boundMutation": {
+                      "text": "G149A"
+                    },
+                    "highlightText": [
+                      "G149A"
+                    ]
+                  }
+                ],
+                "text": "G149A",
+                "shortText": "G149A",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "V",
+                "consensus": "V",
+                "position": 151,
+                "displayAAs": "AIL",
+                "AAs": "AIL",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "A",
+                  "I",
+                  "L"
+                ],
+                "AAChars": [
+                  "A",
+                  "I",
+                  "L"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Major",
+                  "Accessory"
+                ],
+                "primaryType": "Major",
+                "comments": [
+                  {
+                    "name": "IN151A",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Accessory",
+                    "text": "V151A is an extremely rare mutation associated with minimally reduced susceptibility to RAL and EVG.",
+                    "triggeredAAs": "A",
+                    "boundMutation": {
+                      "text": "V151A"
+                    },
+                    "highlightText": [
+                      "V151A"
+                    ]
+                  },
+                  {
+                    "name": "IN151I",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Accessory",
+                    "text": "V151I is an accessory INSTI selected mutation that occurs in 1% to 3% of viruses from ART-naïve persons depending on subtype. Alone, it appears to have little or no effect on INSTI susceptibility but may contribute to reduced INSTI susceptibility in combination with other DRMs.",
+                    "triggeredAAs": "I",
+                    "boundMutation": {
+                      "text": "V151I"
+                    },
+                    "highlightText": [
+                      "V151I"
+                    ]
+                  },
+                  {
+                    "name": "IN151L",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "V151L is an extremely rare mutation that reduces susceptibility to RAL and EVG by 15 to 20-fold and to CAB and DTG by about 3-fold.",
+                    "triggeredAAs": "L",
+                    "boundMutation": {
+                      "text": "V151L"
+                    },
+                    "highlightText": [
+                      "V151L"
+                    ]
+                  }
+                ],
+                "text": "V151AIL",
+                "shortText": "V151AIL",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "S",
+                "consensus": "S",
+                "position": 153,
+                "displayAAs": "FY",
+                "AAs": "FY",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "F",
+                  "Y"
+                ],
+                "AAChars": [
+                  "F",
+                  "Y"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Accessory"
+                ],
+                "primaryType": "Accessory",
+                "comments": [
+                  {
+                    "name": "IN153YFA",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Accessory",
+                    "text": "S153Y/F are rare mutations selected in vitro by EVG, DTG, BIC, and CAB. Alone they reduce EVG susceptibility about 5-fold and DTG, CAB, and BIC susceptibility about 2-fold. S153A is a rare mutation that does not appear to be selected by INSTIs or to reduce INSTI susceptibility.",
+                    "triggeredAAs": "FY",
+                    "boundMutation": {
+                      "text": "S153FY"
+                    },
+                    "highlightText": [
+                      "S153FY"
+                    ]
+                  }
+                ],
+                "text": "S153FY",
+                "shortText": "S153FY",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "N",
+                "consensus": "N",
+                "position": 155,
+                "displayAAs": "HST",
+                "AAs": "HST",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "H",
+                  "S",
+                  "T"
+                ],
+                "AAChars": [
+                  "H",
+                  "S",
+                  "T"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": true,
+                "SDRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "TSMDrugClass": {
+                  "name": "INSTI"
+                },
+                "types": [
+                  "Major",
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [
+                  {
+                    "name": "IN155H",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "N155H is a common nonpolymorphic INSTI-resistance mutations. It has been reported in a high proportion of persons developing VF and HIVDR while receiving RAL, EVG, DTG, and CAB. Few data are available for BIC. Alone, it reduces RAL and EVG susceptibility \u003e10-fold while reducing DTG, BIC, and CAB by about 1.5-fold.",
+                    "triggeredAAs": "H",
+                    "boundMutation": {
+                      "text": "N155H"
+                    },
+                    "highlightText": [
+                      "N155H"
+                    ]
+                  },
+                  {
+                    "name": "IN155ST",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "N155S/T are extremely rare nonpolymorphic mutations that reduce RAL and EVG susceptibility about 5-fold and greater than 30-fold respectively but have little effect on CAB, DTG, and BIC.",
+                    "triggeredAAs": "ST",
+                    "boundMutation": {
+                      "text": "N155ST"
+                    },
+                    "highlightText": [
+                      "N155ST"
+                    ]
+                  }
+                ],
+                "text": "N155HST",
+                "shortText": "N155HST",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "E",
+                "consensus": "E",
+                "position": 157,
+                "displayAAs": "Q",
+                "AAs": "Q",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "Q"
+                ],
+                "AAChars": [
+                  "Q"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Accessory"
+                ],
+                "primaryType": "Accessory",
+                "comments": [
+                  {
+                    "name": "IN157Q",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Accessory",
+                    "text": "E157Q occurs in 1% to 5% of viruses from INSTI-naïve patients depending on subtype. It is selected during INSTI therapy nearly always in combinations with other INSTI-resistance mutations. It has minimal if any effect on INSTI susceptibilities and alone does not appear to influence the response to INSTI therapy.",
+                    "triggeredAAs": "Q",
+                    "boundMutation": {
+                      "text": "E157Q"
+                    },
+                    "highlightText": [
+                      "E157Q"
+                    ]
+                  }
+                ],
+                "text": "E157Q",
+                "shortText": "E157Q",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "G",
+                "consensus": "G",
+                "position": 163,
+                "displayAAs": "KR",
+                "AAs": "KR",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "K",
+                  "R"
+                ],
+                "AAChars": [
+                  "K",
+                  "R"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": true,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Accessory"
+                ],
+                "primaryType": "Accessory",
+                "comments": [
+                  {
+                    "name": "IN163RK",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Accessory",
+                    "text": "G163R/K are nonpolymorphic in all subtypes except subtype F. They have been selected primarily in persons receiving RAL and less commonly in persons receiving DTG. They appear to be accessory mutations as they typically occur in combination with other INSTI-resistance mutations. Their phenotypic effects have not been well characterized.",
+                    "triggeredAAs": "KR",
+                    "boundMutation": {
+                      "text": "G163KR"
+                    },
+                    "highlightText": [
+                      "G163KR"
+                    ]
+                  }
+                ],
+                "text": "G163KR",
+                "shortText": "G163KR",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "S",
+                "consensus": "S",
+                "position": 230,
+                "displayAAs": "R",
+                "AAs": "R",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "R"
+                ],
+                "AAChars": [
+                  "R"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": true,
+                "SDRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "TSMDrugClass": {
+                  "name": "INSTI"
+                },
+                "types": [
+                  "Accessory"
+                ],
+                "primaryType": "Accessory",
+                "comments": [
+                  {
+                    "name": "IN230R",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Accessory",
+                    "text": "S230R is a nonpolymorphic INSTI-selected mutation that primarily occurs in combination with other INSTI-resistance mutations. By itself, it appears to have minimal effect on susceptibility to available INSTIs.",
+                    "triggeredAAs": "R",
+                    "boundMutation": {
+                      "text": "S230R"
+                    },
+                    "highlightText": [
+                      "S230R"
+                    ]
+                  }
+                ],
+                "text": "S230R",
+                "shortText": "S230R",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "D",
+                "consensus": "D",
+                "position": 232,
+                "displayAAs": "N",
+                "AAs": "N",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "N"
+                ],
+                "AAChars": [
+                  "N"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": true,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Accessory"
+                ],
+                "primaryType": "Accessory",
+                "comments": [
+                  {
+                    "name": "IN232N",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Accessory",
+                    "text": "D232N is a common nonpolymorphic accessory mutation selected in persons receiving RAL and EVG. Alone, it has little effect on INSTI susceptibility.",
+                    "triggeredAAs": "N",
+                    "boundMutation": {
+                      "text": "D232N"
+                    },
+                    "highlightText": [
+                      "D232N"
+                    ]
+                  }
+                ],
+                "text": "D232N",
+                "shortText": "D232N",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "R",
+                "consensus": "R",
+                "position": 263,
+                "displayAAs": "K",
+                "AAs": "K",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "K"
+                ],
+                "AAChars": [
+                  "K"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": true,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": true,
+                "SDRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [
+                  {
+                    "name": "IN263K",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "R263K is a nonpolymorphic mutation selected in vitro by EVG, DTG, BIC, and CAB. It occurs in a high proportion of persons who develop VF and emergent HIVDR while receiving DTG. This mutation typically occurs without other INSTI DRMs and, in this context, it reduces DTG, BIC, and CAB susceptibility about 2-fold.",
+                    "triggeredAAs": "K",
+                    "boundMutation": {
+                      "text": "R263K"
+                    },
+                    "highlightText": [
+                      "R263K"
+                    ]
+                  }
+                ],
+                "text": "R263K",
+                "shortText": "R263K",
+                "totalReads": null,
+                "allAAReads": null
+              }
+            ],
+            "surveilDrugResistMutations": [
+              {
+                "text": "T66AIK"
+              },
+              {
+                "text": "E92GQ"
+              },
+              {
+                "text": "G118R"
+              },
+              {
+                "text": "F121Y"
+              },
+              {
+                "text": "E138AKT"
+              },
+              {
+                "text": "G140ACS"
+              },
+              {
+                "text": "Y143CHRS"
+              },
+              {
+                "text": "S147G"
+              },
+              {
+                "text": "Q148HKR"
+              },
+              {
+                "text": "N155H"
+              },
+              {
+                "text": "S230R"
+              },
+              {
+                "text": "R263K"
+              }
+            ],
+            "rxSelectedMutations": [
+              {
+                "text": "H51Y"
+              },
+              {
+                "text": "T66AIK"
+              },
+              {
+                "text": "E92AQ"
+              },
+              {
+                "text": "Q95K"
+              },
+              {
+                "text": "F121Y"
+              },
+              {
+                "text": "E138AKT"
+              },
+              {
+                "text": "G140ACS"
+              },
+              {
+                "text": "P142T"
+              },
+              {
+                "text": "Y143CGHRS"
+              },
+              {
+                "text": "S147G"
+              },
+              {
+                "text": "Q148HKNR"
+              },
+              {
+                "text": "N155DH"
+              },
+              {
+                "text": "S230R"
+              }
+            ],
+            "mutationTypes": [
+              "Major",
+              "Accessory",
+              "Other"
+            ],
+            "hasDrugResistMutations": true,
+            "hasSurveilDrugResistMutations": true,
+            "hasRxSelectedMutations": true
+          }
+        ],
+        "mutationTypes": [
+          "Major",
+          "Accessory",
+          "Other"
+        ]
+      }
+    ]
+  }
+}

@@ -25,7 +25,7 @@ import static org.junit.Assert.*;
 
 import edu.stanford.hivdb.mutations.AAMutation;
 import edu.stanford.hivdb.mutations.CodonMutation;
-import edu.stanford.hivdb.mutations.MutationFileReader;
+import edu.stanford.hivdb.testutils.MutationFileReader;
 import edu.stanford.hivdb.mutations.MutationSet;
 import edu.stanford.hivdb.testutils.TestMutationsFiles;
 import edu.stanford.hivdb.testutils.TestMutationsFiles.TestMutationsProperties;
