@@ -1,0 +1,783 @@
+{
+  "data": {
+    "mutationsAnalysis": {
+      "name": null,
+      "validationResults": [],
+      "allGeneMutations": [
+        {
+          "gene": {
+            "name": "PR"
+          },
+          "mutations": [
+            {
+              "gene": {
+                "name": "PR"
+              },
+              "reference": "I",
+              "consensus": "I",
+              "position": 54,
+              "displayAAs": "M",
+              "AAs": "M",
+              "unusualAAs": "[]",
+              "displayAAChars": [
+                "M"
+              ],
+              "AAChars": [
+                "M"
+              ],
+              "triplet": "",
+              "insertedNAs": "",
+              "isInsertion": false,
+              "isDeletion": false,
+              "isIndel": false,
+              "isAmbiguous": false,
+              "isApobecMutation": false,
+              "isApobecDRM": false,
+              "isUnsequenced": false,
+              "isDRM": true,
+              "DRMDrugClass": {
+                "name": "PI"
+              },
+              "hasStop": false,
+              "isUnusual": false,
+              "isSDRM": true,
+              "SDRMDrugClass": {
+                "name": "PI"
+              },
+              "TSMDrugClass": null,
+              "types": [
+                "Major"
+              ],
+              "primaryType": "Major",
+              "comments": [
+                {
+                  "name": "HIV2APR54M",
+                  "gene": {
+                    "name": "PR"
+                  },
+                  "drugClass": {
+                    "name": "PI"
+                  },
+                  "type": "Major",
+                  "text": "I54M is a very common non-polymorphic PI-selected mutation. It is associated with reduced HIV-2 susceptibility to multiple Pis.",
+                  "triggeredAAs": "M",
+                  "boundMutation": {
+                    "text": "I54M"
+                  },
+                  "highlightText": [
+                    "I54M"
+                  ]
+                }
+              ],
+              "text": "I54M",
+              "shortText": "I54M",
+              "totalReads": null,
+              "allAAReads": null
+            }
+          ]
+        },
+        {
+          "gene": {
+            "name": "RT"
+          },
+          "mutations": [
+            {
+              "gene": {
+                "name": "RT"
+              },
+              "reference": "K",
+              "consensus": "K",
+              "position": 65,
+              "displayAAs": "R",
+              "AAs": "R",
+              "unusualAAs": "[]",
+              "displayAAChars": [
+                "R"
+              ],
+              "AAChars": [
+                "R"
+              ],
+              "triplet": "",
+              "insertedNAs": "",
+              "isInsertion": false,
+              "isDeletion": false,
+              "isIndel": false,
+              "isAmbiguous": false,
+              "isApobecMutation": false,
+              "isApobecDRM": false,
+              "isUnsequenced": false,
+              "isDRM": true,
+              "DRMDrugClass": {
+                "name": "NRTI"
+              },
+              "hasStop": false,
+              "isUnusual": false,
+              "isSDRM": true,
+              "SDRMDrugClass": {
+                "name": "NRTI"
+              },
+              "TSMDrugClass": null,
+              "types": [
+                "Major"
+              ],
+              "primaryType": "Major",
+              "comments": [
+                {
+                  "name": "HIV2ART65RN",
+                  "gene": {
+                    "name": "RT"
+                  },
+                  "drugClass": {
+                    "name": "NRTI"
+                  },
+                  "type": "Major",
+                  "text": "K65R is a common HIV-2 drug-resistance mutation that is associated with reduced susceptibility to each of the NRTIs except possibly AZT. K65N is a rare HIV-2 drug-resistance mutation.",
+                  "triggeredAAs": "R",
+                  "boundMutation": {
+                    "text": "K65R"
+                  },
+                  "highlightText": [
+                    "K65R"
+                  ]
+                }
+              ],
+              "text": "K65R",
+              "shortText": "K65R",
+              "totalReads": null,
+              "allAAReads": null
+            },
+            {
+              "gene": {
+                "name": "RT"
+              },
+              "reference": "Q",
+              "consensus": "Q",
+              "position": 151,
+              "displayAAs": "M",
+              "AAs": "M",
+              "unusualAAs": "[]",
+              "displayAAChars": [
+                "M"
+              ],
+              "AAChars": [
+                "M"
+              ],
+              "triplet": "",
+              "insertedNAs": "",
+              "isInsertion": false,
+              "isDeletion": false,
+              "isIndel": false,
+              "isAmbiguous": false,
+              "isApobecMutation": false,
+              "isApobecDRM": false,
+              "isUnsequenced": false,
+              "isDRM": true,
+              "DRMDrugClass": {
+                "name": "NRTI"
+              },
+              "hasStop": false,
+              "isUnusual": false,
+              "isSDRM": true,
+              "SDRMDrugClass": {
+                "name": "NRTI"
+              },
+              "TSMDrugClass": null,
+              "types": [
+                "Major"
+              ],
+              "primaryType": "Major",
+              "comments": [
+                {
+                  "name": "HIV2ART151M",
+                  "gene": {
+                    "name": "RT"
+                  },
+                  "drugClass": {
+                    "name": "NRTI"
+                  },
+                  "type": "Major",
+                  "text": "Q151M is a common nonpolymorphic HIV-2 drug-resistance mutation thatcauses high-level resistance to each of the NRTIs except possibly TDF/TAF and 3TC/FTC.",
+                  "triggeredAAs": "M",
+                  "boundMutation": {
+                    "text": "Q151M"
+                  },
+                  "highlightText": [
+                    "Q151M"
+                  ]
+                }
+              ],
+              "text": "Q151M",
+              "shortText": "Q151M",
+              "totalReads": null,
+              "allAAReads": null
+            }
+          ]
+        },
+        {
+          "gene": {
+            "name": "IN"
+          },
+          "mutations": [
+            {
+              "gene": {
+                "name": "IN"
+              },
+              "reference": "Q",
+              "consensus": "Q",
+              "position": 148,
+              "displayAAs": "H",
+              "AAs": "H",
+              "unusualAAs": "[]",
+              "displayAAChars": [
+                "H"
+              ],
+              "AAChars": [
+                "H"
+              ],
+              "triplet": "",
+              "insertedNAs": "",
+              "isInsertion": false,
+              "isDeletion": false,
+              "isIndel": false,
+              "isAmbiguous": false,
+              "isApobecMutation": false,
+              "isApobecDRM": false,
+              "isUnsequenced": false,
+              "isDRM": true,
+              "DRMDrugClass": {
+                "name": "INSTI"
+              },
+              "hasStop": false,
+              "isUnusual": false,
+              "isSDRM": false,
+              "SDRMDrugClass": null,
+              "TSMDrugClass": null,
+              "types": [
+                "Major"
+              ],
+              "primaryType": "Major",
+              "comments": [
+                {
+                  "name": "HIV2AIN148HKR",
+                  "gene": {
+                    "name": "IN"
+                  },
+                  "drugClass": {
+                    "name": "INSTI"
+                  },
+                  "type": "Major",
+                  "text": "Q148HKR are nonpolymorphic HIV-2 associated drug-resistance mutations, which reduce susceptibility to each of the INSTIs. They usually occur in combination with mutations at position 140 or 138 which with Q148 mutations lead to high level reductions in susceptibility to each of the INSTIs.",
+                  "triggeredAAs": "H",
+                  "boundMutation": {
+                    "text": "Q148H"
+                  },
+                  "highlightText": [
+                    "Q148H"
+                  ]
+                }
+              ],
+              "text": "Q148H",
+              "shortText": "Q148H",
+              "totalReads": null,
+              "allAAReads": null
+            }
+          ]
+        }
+      ],
+      "mutationPrevalences": [
+        {
+          "boundMutation": {
+            "text": "I54M"
+          },
+          "matched": [
+            {
+              "AA": "M",
+              "subtypes": []
+            }
+          ],
+          "others": []
+        },
+        {
+          "boundMutation": {
+            "text": "K65R"
+          },
+          "matched": [
+            {
+              "AA": "R",
+              "subtypes": []
+            }
+          ],
+          "others": []
+        },
+        {
+          "boundMutation": {
+            "text": "Q151M"
+          },
+          "matched": [
+            {
+              "AA": "M",
+              "subtypes": []
+            }
+          ],
+          "others": []
+        },
+        {
+          "boundMutation": {
+            "text": "Q148H"
+          },
+          "matched": [
+            {
+              "AA": "H",
+              "subtypes": []
+            }
+          ],
+          "others": []
+        }
+      ],
+      "drugResistance": [
+        {
+          "version": {
+            "text": "HIVDB_9.0",
+            "display": "HIVDB 9.0",
+            "family": "HIVDB",
+            "version": "9.0",
+            "strain": null,
+            "publishDate": "2024-01-13"
+          },
+          "algorithm": {
+            "text": "HIVDB_9.0"
+          },
+          "gene": {
+            "name": "PR"
+          },
+          "drugScores": [
+            {
+              "drugClass": {
+                "name": "PI"
+              },
+              "drug": {
+                "name": "ATV"
+              },
+              "SIR": "S",
+              "score": 0.0,
+              "level": 1,
+              "text": "Susceptible",
+              "partialScores": []
+            },
+            {
+              "drugClass": {
+                "name": "PI"
+              },
+              "drug": {
+                "name": "DRV"
+              },
+              "SIR": "S",
+              "score": 0.0,
+              "level": 1,
+              "text": "Susceptible",
+              "partialScores": []
+            },
+            {
+              "drugClass": {
+                "name": "PI"
+              },
+              "drug": {
+                "name": "FPV"
+              },
+              "SIR": "S",
+              "score": 0.0,
+              "level": 1,
+              "text": "Susceptible",
+              "partialScores": []
+            },
+            {
+              "drugClass": {
+                "name": "PI"
+              },
+              "drug": {
+                "name": "IDV"
+              },
+              "SIR": "S",
+              "score": 0.0,
+              "level": 1,
+              "text": "Susceptible",
+              "partialScores": []
+            },
+            {
+              "drugClass": {
+                "name": "PI"
+              },
+              "drug": {
+                "name": "LPV"
+              },
+              "SIR": "S",
+              "score": 0.0,
+              "level": 1,
+              "text": "Susceptible",
+              "partialScores": []
+            },
+            {
+              "drugClass": {
+                "name": "PI"
+              },
+              "drug": {
+                "name": "NFV"
+              },
+              "SIR": "S",
+              "score": 0.0,
+              "level": 1,
+              "text": "Susceptible",
+              "partialScores": []
+            },
+            {
+              "drugClass": {
+                "name": "PI"
+              },
+              "drug": {
+                "name": "SQV"
+              },
+              "SIR": "S",
+              "score": 0.0,
+              "level": 1,
+              "text": "Susceptible",
+              "partialScores": []
+            },
+            {
+              "drugClass": {
+                "name": "PI"
+              },
+              "drug": {
+                "name": "TPV"
+              },
+              "SIR": "S",
+              "score": 0.0,
+              "level": 1,
+              "text": "Susceptible",
+              "partialScores": []
+            }
+          ],
+          "mutationsByTypes": [
+            {
+              "drugClass": {
+                "name": "PI"
+              },
+              "mutationType": "Major",
+              "mutations": [
+                {
+                  "text": "I54M"
+                }
+              ]
+            },
+            {
+              "drugClass": {
+                "name": "PI"
+              },
+              "mutationType": "Accessory",
+              "mutations": []
+            },
+            {
+              "drugClass": null,
+              "mutationType": "Other",
+              "mutations": []
+            }
+          ],
+          "commentsByTypes": [
+            {
+              "mutationType": "Major",
+              "commentType": "Major",
+              "comments": [
+                {
+                  "name": "HIV2APR54M"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "version": {
+            "text": "HIVDB_9.0",
+            "display": "HIVDB 9.0",
+            "family": "HIVDB",
+            "version": "9.0",
+            "strain": null,
+            "publishDate": "2024-01-13"
+          },
+          "algorithm": {
+            "text": "HIVDB_9.0"
+          },
+          "gene": {
+            "name": "RT"
+          },
+          "drugScores": [
+            {
+              "drugClass": {
+                "name": "NRTI"
+              },
+              "drug": {
+                "name": "ABC"
+              },
+              "SIR": "S",
+              "score": 0.0,
+              "level": 1,
+              "text": "Susceptible",
+              "partialScores": []
+            },
+            {
+              "drugClass": {
+                "name": "NRTI"
+              },
+              "drug": {
+                "name": "AZT"
+              },
+              "SIR": "S",
+              "score": 0.0,
+              "level": 1,
+              "text": "Susceptible",
+              "partialScores": []
+            },
+            {
+              "drugClass": {
+                "name": "NRTI"
+              },
+              "drug": {
+                "name": "D4T"
+              },
+              "SIR": "S",
+              "score": 0.0,
+              "level": 1,
+              "text": "Susceptible",
+              "partialScores": []
+            },
+            {
+              "drugClass": {
+                "name": "NRTI"
+              },
+              "drug": {
+                "name": "DDI"
+              },
+              "SIR": "S",
+              "score": 0.0,
+              "level": 1,
+              "text": "Susceptible",
+              "partialScores": []
+            },
+            {
+              "drugClass": {
+                "name": "NRTI"
+              },
+              "drug": {
+                "name": "FTC"
+              },
+              "SIR": "S",
+              "score": 0.0,
+              "level": 1,
+              "text": "Susceptible",
+              "partialScores": []
+            },
+            {
+              "drugClass": {
+                "name": "NRTI"
+              },
+              "drug": {
+                "name": "ISL"
+              },
+              "SIR": "U",
+              "score": 0.0,
+              "level": 0,
+              "text": "Undetermined",
+              "partialScores": []
+            },
+            {
+              "drugClass": {
+                "name": "NRTI"
+              },
+              "drug": {
+                "name": "LMV"
+              },
+              "SIR": "S",
+              "score": 0.0,
+              "level": 1,
+              "text": "Susceptible",
+              "partialScores": []
+            },
+            {
+              "drugClass": {
+                "name": "NRTI"
+              },
+              "drug": {
+                "name": "TDF"
+              },
+              "SIR": "S",
+              "score": 0.0,
+              "level": 1,
+              "text": "Susceptible",
+              "partialScores": []
+            }
+          ],
+          "mutationsByTypes": [
+            {
+              "drugClass": {
+                "name": "NRTI"
+              },
+              "mutationType": "Major",
+              "mutations": [
+                {
+                  "text": "K65R"
+                },
+                {
+                  "text": "Q151M"
+                }
+              ]
+            },
+            {
+              "drugClass": {
+                "name": "NRTI"
+              },
+              "mutationType": "Accessory",
+              "mutations": []
+            },
+            {
+              "drugClass": null,
+              "mutationType": "Other",
+              "mutations": []
+            }
+          ],
+          "commentsByTypes": [
+            {
+              "mutationType": "Major",
+              "commentType": "Major",
+              "comments": [
+                {
+                  "name": "HIV2ART65RN"
+                },
+                {
+                  "name": "HIV2ART151M"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "version": {
+            "text": "HIVDB_9.0",
+            "display": "HIVDB 9.0",
+            "family": "HIVDB",
+            "version": "9.0",
+            "strain": null,
+            "publishDate": "2024-01-13"
+          },
+          "algorithm": {
+            "text": "HIVDB_9.0"
+          },
+          "gene": {
+            "name": "IN"
+          },
+          "drugScores": [
+            {
+              "drugClass": {
+                "name": "INSTI"
+              },
+              "drug": {
+                "name": "BIC"
+              },
+              "SIR": "S",
+              "score": 0.0,
+              "level": 1,
+              "text": "Susceptible",
+              "partialScores": []
+            },
+            {
+              "drugClass": {
+                "name": "INSTI"
+              },
+              "drug": {
+                "name": "CAB"
+              },
+              "SIR": "U",
+              "score": 0.0,
+              "level": 0,
+              "text": "Undetermined",
+              "partialScores": []
+            },
+            {
+              "drugClass": {
+                "name": "INSTI"
+              },
+              "drug": {
+                "name": "DTG"
+              },
+              "SIR": "S",
+              "score": 0.0,
+              "level": 1,
+              "text": "Susceptible",
+              "partialScores": []
+            },
+            {
+              "drugClass": {
+                "name": "INSTI"
+              },
+              "drug": {
+                "name": "EVG"
+              },
+              "SIR": "S",
+              "score": 0.0,
+              "level": 1,
+              "text": "Susceptible",
+              "partialScores": []
+            },
+            {
+              "drugClass": {
+                "name": "INSTI"
+              },
+              "drug": {
+                "name": "RAL"
+              },
+              "SIR": "S",
+              "score": 0.0,
+              "level": 1,
+              "text": "Susceptible",
+              "partialScores": []
+            }
+          ],
+          "mutationsByTypes": [
+            {
+              "drugClass": {
+                "name": "INSTI"
+              },
+              "mutationType": "Major",
+              "mutations": [
+                {
+                  "text": "Q148H"
+                }
+              ]
+            },
+            {
+              "drugClass": {
+                "name": "INSTI"
+              },
+              "mutationType": "Accessory",
+              "mutations": []
+            },
+            {
+              "drugClass": null,
+              "mutationType": "Other",
+              "mutations": []
+            }
+          ],
+          "commentsByTypes": [
+            {
+              "mutationType": "Major",
+              "commentType": "Major",
+              "comments": [
+                {
+                  "name": "HIV2AIN148HKR"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "algorithmComparison": []
+    }
+  }
+}

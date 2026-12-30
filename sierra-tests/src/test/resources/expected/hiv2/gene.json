@@ -1,0 +1,1816 @@
+{
+  "data": {
+    "genes": [
+      {
+        "nameWithStrain": "HIV2AIN",
+        "name": "IN",
+        "strain": {
+          "name": "HIV2A",
+          "display": "HIV-2 Group A"
+        },
+        "refSequence": "FLEKIEPAQEEHEKYHSNVKELSHKFGIPNLVARQIVNSCAQCQQKGEAIHGQVNAELGTWQMDCTHLEGKIIIVAVHVASGFIEAEVIPQESGRQTALFLLKLASRWPITHLHTDNGANFTSQEVKMVAWWIGIEQSFGVPYNPQSQGVVEAMNHHLKNQISRIREQANTIETIVLMAIHCMNFKRRGGIGDMTPSERLINMITTEQEIQFLQAKNSKLKDFRVYFREGRDQLWKGPGELLWKGEGAVLVKVGTDIKIIPRRKAKIIRDYGGRQEMDSGSHLEGAREDGEMA",
+        "reference": "FLEKIEPAQEEHEKYHSNVKELSHKFGIPNLVARQIVNSCAQCQQKGEAIHGQVNAELGTWQMDCTHLEGKIIIVAVHVASGFIEAEVIPQESGRQTALFLLKLASRWPITHLHTDNGANFTSQEVKMVAWWIGIEQSFGVPYNPQSQGVVEAMNHHLKNQISRIREQANTIETIVLMAIHCMNFKRRGGIGDMTPSERLINMITTEQEIQFLQAKNSKLKDFRVYFREGRDQLWKGPGELLWKGEGAVLVKVGTDIKIIPRRKAKIIRDYGGRQEMDSGSHLEGAREDGEMA",
+        "consensus": "FLEKIEPAQEEHEKYHSNVKELSHKFGIPNLVARQIVNSCAQCQQKGEAIHGQVNAELGTWQMDCTHLEGKIIIVAVHVASGFIEAEVIPQESGRQTALFLLKLASRWPITHLHTDNGANFTSQEVKMVAWWIGIEQSFGVPYNPQSQGVVEAMNHHLKNQISRIREQANTIETIVLMAIHCMNFKRRGGIGDMTPSERLINMITTEQEIQFLQAKNSKLKDFRVYFREGRDQLWKGPGELLWKGEGAVLVKVGTDIKIIPRRKAKIIRDYGGRQEMDSGSHLEGAREDGEMA",
+        "length": 293,
+        "AASize": 293,
+        "NASize": 879,
+        "drugClasses": [
+          {
+            "name": "INSTI",
+            "fullName": "Integrase Strand Transfer Inhibitor",
+            "drugs": [
+              {
+                "name": "BIC",
+                "displayAbbr": "BIC",
+                "fullName": "bictegravir",
+                "drugClass": {
+                  "name": "INSTI"
+                }
+              },
+              {
+                "name": "CAB",
+                "displayAbbr": "CAB",
+                "fullName": "cabotegravir",
+                "drugClass": {
+                  "name": "INSTI"
+                }
+              },
+              {
+                "name": "DTG",
+                "displayAbbr": "DTG",
+                "fullName": "dolutegravir",
+                "drugClass": {
+                  "name": "INSTI"
+                }
+              },
+              {
+                "name": "EVG",
+                "displayAbbr": "EVG",
+                "fullName": "elvitegravir",
+                "drugClass": {
+                  "name": "INSTI"
+                }
+              },
+              {
+                "name": "RAL",
+                "displayAbbr": "RAL",
+                "fullName": "raltegravir",
+                "drugClass": {
+                  "name": "INSTI"
+                }
+              }
+            ],
+            "gene": null,
+            "drugResistMutations": [
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "H",
+                "consensus": "H",
+                "position": 51,
+                "displayAAs": "Y",
+                "AAs": "Y",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "Y"
+                ],
+                "AAChars": [
+                  "Y"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [
+                  {
+                    "name": "HIV2AIN51Y",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "H51Y is an HIV-1-associated drug-resistance mutation which has not yet been reported in HIV-2 infected persons.",
+                    "triggeredAAs": "Y",
+                    "boundMutation": {
+                      "text": "H51Y"
+                    },
+                    "highlightText": [
+                      "H51Y"
+                    ]
+                  }
+                ],
+                "text": "H51Y",
+                "shortText": "H51Y",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "T",
+                "consensus": "T",
+                "position": 66,
+                "displayAAs": "AIK",
+                "AAs": "AIK",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "A",
+                  "I",
+                  "K"
+                ],
+                "AAChars": [
+                  "A",
+                  "I",
+                  "K"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [
+                  {
+                    "name": "HIV2AIN66AIK",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "T66AIK are HIV-1-associated drug-resistance mutations which have not been reported in HIV-2 infected patients.",
+                    "triggeredAAs": "AIK",
+                    "boundMutation": {
+                      "text": "T66AIK"
+                    },
+                    "highlightText": [
+                      "T66AIK"
+                    ]
+                  }
+                ],
+                "text": "T66AIK",
+                "shortText": "T66AIK",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "I",
+                "consensus": "I",
+                "position": 84,
+                "displayAAs": "V",
+                "AAs": "V",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "V"
+                ],
+                "AAChars": [
+                  "V"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Accessory"
+                ],
+                "primaryType": "Accessory",
+                "comments": [
+                  {
+                    "name": "HIV2AIN84V",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Accessory",
+                    "text": "I84V is a common polymorphic HIV-2- associated mutation that occurs significantly more commonly in RAL-experienced compared with INSTI-naïve persons. It has a minimal effect on RAL or DTG susceptibility.",
+                    "triggeredAAs": "V",
+                    "boundMutation": {
+                      "text": "I84V"
+                    },
+                    "highlightText": [
+                      "I84V"
+                    ]
+                  }
+                ],
+                "text": "I84V",
+                "shortText": "I84V",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "E",
+                "consensus": "E",
+                "position": 92,
+                "displayAAs": "AGQ",
+                "AAs": "AGQ",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "A",
+                  "G",
+                  "Q"
+                ],
+                "AAChars": [
+                  "A",
+                  "G",
+                  "Q"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": true,
+                "SDRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [
+                  {
+                    "name": "HIV2AIN92AGQ",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "E92AQ are nonpolymorphic HIV-2 associated mutations selected by RAL while E92G has been selected in one person receiving DTG. Alone, they are associated with reduced EVG susceptibility. They contribute reduced susceptibility to each of the INSTIs when combined with other INSTI DRMs. ",
+                    "triggeredAAs": "AGQ",
+                    "boundMutation": {
+                      "text": "E92AGQ"
+                    },
+                    "highlightText": [
+                      "E92AGQ"
+                    ]
+                  }
+                ],
+                "text": "E92AGQ",
+                "shortText": "E92AGQ",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "T",
+                "consensus": "T",
+                "position": 97,
+                "displayAAs": "A",
+                "AAs": "A",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "A"
+                ],
+                "AAChars": [
+                  "A"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": true,
+                "SDRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "TSMDrugClass": null,
+                "types": [
+                  "Accessory"
+                ],
+                "primaryType": "Accessory",
+                "comments": [
+                  {
+                    "name": "HIV2AIN97A",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Accessory",
+                    "text": "T97A is a common nonpolymorphic INSTI-selected mutation. In combination with other DRMs, it contributes reduced susceptibility to RAL, EVG, and possibly DTG and BIC.",
+                    "triggeredAAs": "A",
+                    "boundMutation": {
+                      "text": "T97A"
+                    },
+                    "highlightText": [
+                      "T97A"
+                    ]
+                  }
+                ],
+                "text": "T97A",
+                "shortText": "T97A",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "G",
+                "consensus": "G",
+                "position": 118,
+                "displayAAs": "R",
+                "AAs": "R",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "R"
+                ],
+                "AAChars": [
+                  "R"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": true,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [
+                  {
+                    "name": "HIV2AIN118R",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "G118R is an uncommon nonpolymorphtic HIV-2-associated mutation which has been reported in one person who received RAL followed by DTG.  It is associated with about 6-fold reduced RAL susceptibility and about 8-fold reduced DTG susceptibility.",
+                    "triggeredAAs": "R",
+                    "boundMutation": {
+                      "text": "G118R"
+                    },
+                    "highlightText": [
+                      "G118R"
+                    ]
+                  }
+                ],
+                "text": "G118R",
+                "shortText": "G118R",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "F",
+                "consensus": "F",
+                "position": 121,
+                "displayAAs": "Y",
+                "AAs": "Y",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "Y"
+                ],
+                "AAChars": [
+                  "Y"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [
+                  {
+                    "name": "HIV2AIN121Y",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "F121Y is an uncommon nonpolymorphic HIV-1-associated drug-resistance mutation which has not been reported in HIV-2 infected patients.",
+                    "triggeredAAs": "Y",
+                    "boundMutation": {
+                      "text": "F121Y"
+                    },
+                    "highlightText": [
+                      "F121Y"
+                    ]
+                  }
+                ],
+                "text": "F121Y",
+                "shortText": "F121Y",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "G",
+                "consensus": "G",
+                "position": 140,
+                "displayAAs": "ACS",
+                "AAs": "ACS",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "A",
+                  "C",
+                  "S"
+                ],
+                "AAChars": [
+                  "A",
+                  "C",
+                  "S"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": true,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": true,
+                "SDRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [
+                  {
+                    "name": "HIV2AIN140SA",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "G140SA are common nonpolymorphic HIV-2 associated drug-resistance mutations that usually occur in combination with Q148 mutations. Alone, they have little effect on INSTI susceptibility but in combination with mutations at position 148, they are associated with high level reductions in susceptibility to RAL and DTG.",
+                    "triggeredAAs": "AS",
+                    "boundMutation": {
+                      "text": "G140AS"
+                    },
+                    "highlightText": [
+                      "G140AS"
+                    ]
+                  }
+                ],
+                "text": "G140ACS",
+                "shortText": "G140ACS",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "Y",
+                "consensus": "Y",
+                "position": 143,
+                "displayAAs": "CR",
+                "AAs": "CR",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "C",
+                  "R"
+                ],
+                "AAChars": [
+                  "C",
+                  "R"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [
+                  {
+                    "name": "HIV2AIN143CRGH",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "Y143CRGH are non-polymorphic HIV-2 mutations that have been reported in persons receiving RAL and that reduce RAL susceptibility. In combination with other mutations, they may also reduce susceptibility to EVG.",
+                    "triggeredAAs": "CR",
+                    "boundMutation": {
+                      "text": "Y143CR"
+                    },
+                    "highlightText": [
+                      "Y143CR"
+                    ]
+                  }
+                ],
+                "text": "Y143CR",
+                "shortText": "Y143CR",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "S",
+                "consensus": "S",
+                "position": 147,
+                "displayAAs": "G",
+                "AAs": "G",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "G"
+                ],
+                "AAChars": [
+                  "G"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [
+                  {
+                    "name": "HIV2AIN147G",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "S147G is a nonpolymorphic HIV-1-associated drug-resistance mutation that has been reported in one RAL-treated HIV-2-infected person. Its effects on INSTI susceptibility for HIV-2 have not been reported.",
+                    "triggeredAAs": "G",
+                    "boundMutation": {
+                      "text": "S147G"
+                    },
+                    "highlightText": [
+                      "S147G"
+                    ]
+                  }
+                ],
+                "text": "S147G",
+                "shortText": "S147G",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "Q",
+                "consensus": "Q",
+                "position": 148,
+                "displayAAs": "HKR",
+                "AAs": "HKR",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "H",
+                  "K",
+                  "R"
+                ],
+                "AAChars": [
+                  "H",
+                  "K",
+                  "R"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": true,
+                "SDRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [
+                  {
+                    "name": "HIV2AIN148HKR",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "Q148HKR are nonpolymorphic HIV-2 associated drug-resistance mutations, which reduce susceptibility to each of the INSTIs. They usually occur in combination with mutations at position 140 or 138 which with Q148 mutations lead to high level reductions in susceptibility to each of the INSTIs.",
+                    "triggeredAAs": "HKR",
+                    "boundMutation": {
+                      "text": "Q148HKR"
+                    },
+                    "highlightText": [
+                      "Q148HKR"
+                    ]
+                  }
+                ],
+                "text": "Q148HKR",
+                "shortText": "Q148HKR",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "A",
+                "consensus": "A",
+                "position": 153,
+                "displayAAs": "G",
+                "AAs": "G",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "G"
+                ],
+                "AAChars": [
+                  "G"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": true,
+                "SDRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [
+                  {
+                    "name": "HIV2AIN153SG",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "A153G is a nonpolymorphic HIV-2 mutation that is selected by RAL usually in combination with N155H. In combination with N155H, it is associated with about 2-fold reduced susceptibility to DTG and 15-fold reduced susceptibility to RAL. A153S is a polymorphic RAL-selected mutation which reduces INSTI susceptibility less than A153G.",
+                    "triggeredAAs": "G",
+                    "boundMutation": {
+                      "text": "A153G"
+                    },
+                    "highlightText": [
+                      "A153G"
+                    ]
+                  }
+                ],
+                "text": "A153G",
+                "shortText": "A153G",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "N",
+                "consensus": "N",
+                "position": 155,
+                "displayAAs": "H",
+                "AAs": "H",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "H"
+                ],
+                "AAChars": [
+                  "H"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": true,
+                "SDRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [
+                  {
+                    "name": "HIV2AIN155H",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "N155H is a nonpolymorphic HIV-2 associated drug-resistance mutation which reduces susceptibility to RAL and EVG. Alone it causes low-level reduced susceptibility to DTG. Higher level reductions in DTG susceptibility can occur in combination with additional mutations.",
+                    "triggeredAAs": "H",
+                    "boundMutation": {
+                      "text": "N155H"
+                    },
+                    "highlightText": [
+                      "N155H"
+                    ]
+                  }
+                ],
+                "text": "N155H",
+                "shortText": "N155H",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "R",
+                "consensus": "R",
+                "position": 231,
+                "displayAAs": "_",
+                "AAs": "_",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "_"
+                ],
+                "AAChars": [
+                  "_"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": true,
+                "isDeletion": false,
+                "isIndel": true,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": true,
+                "SDRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [
+                  {
+                    "name": "HIV2AIN231_",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "Among HIV-2 isolates, amino acid insertions at position 231 have been selected by RAL. They are ass and associated with markedly reduced susceptibility to each of the INSTIs.",
+                    "triggeredAAs": "_",
+                    "boundMutation": {
+                      "text": "R231ins"
+                    },
+                    "highlightText": [
+                      "R231ins"
+                    ]
+                  }
+                ],
+                "text": "R231ins",
+                "shortText": "R231i",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "R",
+                "consensus": "R",
+                "position": 263,
+                "displayAAs": "K",
+                "AAs": "K",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "K"
+                ],
+                "AAChars": [
+                  "K"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": true,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [
+                  {
+                    "name": "HIV2AIN263K",
+                    "gene": {
+                      "name": "IN"
+                    },
+                    "drugClass": {
+                      "name": "INSTI"
+                    },
+                    "type": "Major",
+                    "text": "R263K is a nonpolymorphic HIV-1-associated drug-resistance mutation which has so far been rarely reported in HIV-2 infected persons. By itself, it apperars to have a minimal effect on susceptibility to RAL and DTG.",
+                    "triggeredAAs": "K",
+                    "boundMutation": {
+                      "text": "R263K"
+                    },
+                    "highlightText": [
+                      "R263K"
+                    ]
+                  }
+                ],
+                "text": "R263K",
+                "shortText": "R263K",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "H",
+                "consensus": "H",
+                "position": 51,
+                "displayAAs": "Y",
+                "AAs": "Y",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "Y"
+                ],
+                "AAChars": [
+                  "Y"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [],
+                "text": "H51Y",
+                "shortText": "H51Y",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "T",
+                "consensus": "T",
+                "position": 66,
+                "displayAAs": "AIK",
+                "AAs": "AIK",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "A",
+                  "I",
+                  "K"
+                ],
+                "AAChars": [
+                  "A",
+                  "I",
+                  "K"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [],
+                "text": "T66AIK",
+                "shortText": "T66AIK",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "I",
+                "consensus": "I",
+                "position": 84,
+                "displayAAs": "V",
+                "AAs": "V",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "V"
+                ],
+                "AAChars": [
+                  "V"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Accessory"
+                ],
+                "primaryType": "Accessory",
+                "comments": [],
+                "text": "I84V",
+                "shortText": "I84V",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "E",
+                "consensus": "E",
+                "position": 92,
+                "displayAAs": "AGQ",
+                "AAs": "AGQ",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "A",
+                  "G",
+                  "Q"
+                ],
+                "AAChars": [
+                  "A",
+                  "G",
+                  "Q"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": true,
+                "SDRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [],
+                "text": "E92AGQ",
+                "shortText": "E92AGQ",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "T",
+                "consensus": "T",
+                "position": 97,
+                "displayAAs": "A",
+                "AAs": "A",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "A"
+                ],
+                "AAChars": [
+                  "A"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": true,
+                "SDRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "TSMDrugClass": null,
+                "types": [
+                  "Accessory"
+                ],
+                "primaryType": "Accessory",
+                "comments": [],
+                "text": "T97A",
+                "shortText": "T97A",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "G",
+                "consensus": "G",
+                "position": 118,
+                "displayAAs": "R",
+                "AAs": "R",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "R"
+                ],
+                "AAChars": [
+                  "R"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": true,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [],
+                "text": "G118R",
+                "shortText": "G118R",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "F",
+                "consensus": "F",
+                "position": 121,
+                "displayAAs": "Y",
+                "AAs": "Y",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "Y"
+                ],
+                "AAChars": [
+                  "Y"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [],
+                "text": "F121Y",
+                "shortText": "F121Y",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "G",
+                "consensus": "G",
+                "position": 140,
+                "displayAAs": "ACS",
+                "AAs": "ACS",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "A",
+                  "C",
+                  "S"
+                ],
+                "AAChars": [
+                  "A",
+                  "C",
+                  "S"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": true,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": true,
+                "SDRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [],
+                "text": "G140ACS",
+                "shortText": "G140ACS",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "Y",
+                "consensus": "Y",
+                "position": 143,
+                "displayAAs": "CR",
+                "AAs": "CR",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "C",
+                  "R"
+                ],
+                "AAChars": [
+                  "C",
+                  "R"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [],
+                "text": "Y143CR",
+                "shortText": "Y143CR",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "S",
+                "consensus": "S",
+                "position": 147,
+                "displayAAs": "G",
+                "AAs": "G",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "G"
+                ],
+                "AAChars": [
+                  "G"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [],
+                "text": "S147G",
+                "shortText": "S147G",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "Q",
+                "consensus": "Q",
+                "position": 148,
+                "displayAAs": "HKR",
+                "AAs": "HKR",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "H",
+                  "K",
+                  "R"
+                ],
+                "AAChars": [
+                  "H",
+                  "K",
+                  "R"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": true,
+                "SDRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [],
+                "text": "Q148HKR",
+                "shortText": "Q148HKR",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "A",
+                "consensus": "A",
+                "position": 153,
+                "displayAAs": "G",
+                "AAs": "G",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "G"
+                ],
+                "AAChars": [
+                  "G"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": true,
+                "SDRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [],
+                "text": "A153G",
+                "shortText": "A153G",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "N",
+                "consensus": "N",
+                "position": 155,
+                "displayAAs": "H",
+                "AAs": "H",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "H"
+                ],
+                "AAChars": [
+                  "H"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": true,
+                "SDRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [],
+                "text": "N155H",
+                "shortText": "N155H",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "R",
+                "consensus": "R",
+                "position": 231,
+                "displayAAs": "_",
+                "AAs": "_",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "_"
+                ],
+                "AAChars": [
+                  "_"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": true,
+                "isDeletion": false,
+                "isIndel": true,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": false,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": true,
+                "SDRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [],
+                "text": "R231ins",
+                "shortText": "R231i",
+                "totalReads": null,
+                "allAAReads": null
+              },
+              {
+                "gene": {
+                  "name": "IN"
+                },
+                "reference": "R",
+                "consensus": "R",
+                "position": 263,
+                "displayAAs": "K",
+                "AAs": "K",
+                "unusualAAs": "[]",
+                "displayAAChars": [
+                  "K"
+                ],
+                "AAChars": [
+                  "K"
+                ],
+                "triplet": "",
+                "insertedNAs": "",
+                "isInsertion": false,
+                "isDeletion": false,
+                "isIndel": false,
+                "isAmbiguous": false,
+                "isApobecMutation": false,
+                "isApobecDRM": true,
+                "isUnsequenced": false,
+                "isDRM": true,
+                "DRMDrugClass": {
+                  "name": "INSTI"
+                },
+                "hasStop": false,
+                "isUnusual": false,
+                "isSDRM": false,
+                "SDRMDrugClass": null,
+                "TSMDrugClass": null,
+                "types": [
+                  "Major"
+                ],
+                "primaryType": "Major",
+                "comments": [],
+                "text": "R263K",
+                "shortText": "R263K",
+                "totalReads": null,
+                "allAAReads": null
+              }
+            ],
+            "surveilDrugResistMutations": [
+              {
+                "text": "Q91R"
+              },
+              {
+                "text": "E92AQ"
+              },
+              {
+                "text": "T97A"
+              },
+              {
+                "text": "G140S"
+              },
+              {
+                "text": "Y143G"
+              },
+              {
+                "text": "Q148R"
+              },
+              {
+                "text": "A153G"
+              },
+              {
+                "text": "N155H"
+              },
+              {
+                "text": "H156R"
+              },
+              {
+                "text": "R231ins"
+              },
+              {
+                "text": "Q91R"
+              },
+              {
+                "text": "E92AQ"
+              },
+              {
+                "text": "T97A"
+              },
+              {
+                "text": "G140S"
+              },
+              {
+                "text": "Y143G"
+              },
+              {
+                "text": "Q148R"
+              },
+              {
+                "text": "A153G"
+              },
+              {
+                "text": "N155H"
+              },
+              {
+                "text": "H156R"
+              },
+              {
+                "text": "R231ins"
+              }
+            ],
+            "rxSelectedMutations": [],
+            "mutationTypes": [
+              "Major",
+              "Accessory",
+              "Other"
+            ],
+            "hasDrugResistMutations": true,
+            "hasSurveilDrugResistMutations": true,
+            "hasRxSelectedMutations": false
+          }
+        ],
+        "mutationTypes": [
+          "Major",
+          "Accessory",
+          "Other"
+        ]
+      }
+    ]
+  }
+}

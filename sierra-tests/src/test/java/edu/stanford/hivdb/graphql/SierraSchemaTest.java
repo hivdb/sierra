@@ -158,7 +158,7 @@ public class SierraSchemaTest {
 
 	/**
 	 * These fields have no getter in the Java classes, so they depend on
-	 * ExtPropertyDataFetcher instead of the one of graphql-java.
+	 * the PropertyFetcher of sierra-graphql instead of the one of graphql-java.
 	 */
 	@Test
 	public void testFieldsWithoutGetter() {
