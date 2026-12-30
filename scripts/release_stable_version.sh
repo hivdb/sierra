@@ -15,7 +15,6 @@ docker buildx imagetools create \
     -t hivdb/sierra:$1 \
     hivdb/sierra:$(cat .latest-version)
 
-make release-ci
 make release-dp
 
 echo "Released sierra $1 (amd64 + arm64)"
