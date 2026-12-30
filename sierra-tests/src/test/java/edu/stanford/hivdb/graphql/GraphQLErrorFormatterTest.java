@@ -29,7 +29,7 @@ import org.junit.Test;
 import graphql.ErrorType;
 import graphql.ExceptionWhileDataFetching;
 import graphql.GraphQLException;
-import graphql.execution.ExecutionPath;
+import graphql.execution.ResultPath;
 import graphql.language.SourceLocation;
 
 public class GraphQLErrorFormatterTest {
@@ -39,7 +39,7 @@ public class GraphQLErrorFormatterTest {
 	private static Map<String, Object> format(Throwable exc) {
 		return GraphQLErrorFormatter.format(Collections.singletonList(
 			new ExceptionWhileDataFetching(
-				ExecutionPath.rootPath().segment("field"), exc, new SourceLocation(1, 2))
+				ResultPath.rootPath().segment("field"), exc, new SourceLocation(1, 2))
 		)).get(0);
 	}
 

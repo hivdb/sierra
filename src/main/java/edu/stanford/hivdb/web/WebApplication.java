@@ -34,7 +34,6 @@ public class WebApplication extends Application {
 	private Set<Class<?>> classes = new HashSet<>();
 
 	public WebApplication() {
-		singletons.add(new HivdbVersionService());
 		singletons.add(new GraphQLService());
 		singletons.add(new HIV2GraphQLService());
 		classes.add(CorsFilter.class);

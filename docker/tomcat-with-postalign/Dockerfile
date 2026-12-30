@@ -34,7 +34,7 @@ RUN apt-get -q update && apt-get install -qqy --no-install-recommends curl ca-ce
 FROM eclipse-temurin:25-jre-noble
 
 # Install Tomcat
-ARG TOMCAT_VERSION=10.1.54
+ARG TOMCAT_VERSION=10.1.63
 RUN apt-get -q update && \
     apt-get install -qqy --no-install-recommends curl && \
     cd /tmp && \
