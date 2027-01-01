@@ -40,6 +40,13 @@ public class HivApiTest {
 				.map(codon -> Map.of("codon", codon.getKey(), "reads", codon.getValue())).toList());
 	}
 
+	/** The service does this when it starts, so it must not fail */
+	@Test
+	public void testPreload() {
+		HIV.getInstance().preload();
+		HIV2.getInstance().preload();
+	}
+
 	@Test
 	public void testSchemaOfHIV1() throws IOException {
 		hiv1.assertSchema("schema.graphqls");

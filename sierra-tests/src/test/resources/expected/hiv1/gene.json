@@ -60,7 +60,9 @@
                 }
               }
             ],
-            "gene": null,
+            "gene": {
+              "name": "IN"
+            },
             "drugResistMutations": [
               {
                 "gene": {
