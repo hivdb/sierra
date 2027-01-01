@@ -341,7 +341,6 @@
             "display": "HIVDB 9.0",
             "family": "HIVDB",
             "version": "9.0",
-            "strain": null,
             "publishDate": "2024-01-13"
           },
           "algorithm": {
@@ -499,7 +498,6 @@
             "display": "HIVDB 9.0",
             "family": "HIVDB",
             "version": "9.0",
-            "strain": null,
             "publishDate": "2024-01-13"
           },
           "algorithm": {
@@ -663,7 +661,6 @@
             "display": "HIVDB 9.0",
             "family": "HIVDB",
             "version": "9.0",
-            "strain": null,
             "publishDate": "2024-01-13"
           },
           "algorithm": {

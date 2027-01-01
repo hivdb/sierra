@@ -26,6 +26,8 @@ import jakarta.ws.rs.core.Application;
 import jakarta.ws.rs.core.Context;
 
 import edu.stanford.hivdb.graphql.UncaughtExceptionMapper;
+import edu.stanford.hivdb.hivfacts.HIV;
+import edu.stanford.hivdb.hivfacts.hiv2.HIV2;
 
 @ApplicationPath("/rest")
 public class WebApplication extends Application {
@@ -34,6 +36,9 @@ public class WebApplication extends Application {
 	private Set<Class<?>> classes = new HashSet<>();
 
 	public WebApplication() {
+		// Load the data at the start, so that the first requests don't wait for it
+		HIV.getInstance().preload();
+		HIV2.getInstance().preload();
 		singletons.add(new GraphQLService());
 		singletons.add(new HIV2GraphQLService());
 		classes.add(CorsFilter.class);

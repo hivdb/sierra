@@ -273,8 +273,6 @@ type DrugResistanceAlgorithm {
   family: String
   "Publish date of this version."
   publishDate: String
-  "algorithm target strain."
-  strain: Strain
   "get key name of this algorithm."
   text: String
   "algorithm version."
@@ -856,10 +854,6 @@ type SequenceReadsAnalysis {
   ): [OneCodonReadsCoverage]
   "Cutoff key points showing the interaction between and the effection of different configuration of the cutoff arguments `maxMixtureRate` and `minPrevalence`."
   cutoffKeyPoints: [CutoffKeyPoint]
-  "Algorithm suggested minimal prevalence cutoff. This cutoff is looser and may include more problematic mutations."
-  cutoffSuggestionLooserLimit: Float
-  "Algorithm suggested minimal prevalence cutoff. This cutoff is stricter and include less problematic mutations."
-  cutoffSuggestionStricterLimit: Float
   "List of drug resistance results by genes."
   drugResistance(
     "One of the built-in ASI algorithms."

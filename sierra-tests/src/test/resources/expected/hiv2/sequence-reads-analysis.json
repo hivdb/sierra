@@ -7,8 +7,6 @@
           "name": "HIV2A",
           "display": "HIV-2 Group A"
         },
-        "cutoffSuggestionLooserLimit": null,
-        "cutoffSuggestionStricterLimit": null,
         "validationResults": [
           {
             "level": "WARNING",
@@ -7157,7 +7155,6 @@
               "display": "HIVDB 9.0",
               "family": "HIVDB",
               "version": "9.0",
-              "strain": null,
               "publishDate": "2024-01-13"
             },
             "algorithm": {
@@ -7315,7 +7312,6 @@
               "display": "HIVDB 9.0",
               "family": "HIVDB",
               "version": "9.0",
-              "strain": null,
               "publishDate": "2024-01-13"
             },
             "algorithm": {
@@ -7477,7 +7473,6 @@
               "display": "HIVDB 9.0",
               "family": "HIVDB",
               "version": "9.0",
-              "strain": null,
               "publishDate": "2024-01-13"
             },
             "algorithm": {

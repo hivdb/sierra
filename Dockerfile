@@ -3,7 +3,7 @@
 # Keep the Debian release of this image (glibc 2.36) older than the Ubuntu
 # release of the runtime image (glibc 2.39), because Python is copied there.
 FROM python:3.13-slim-bookworm AS postalign-installer
-ARG POSTALIGN_VERSION=0.2.1
+ARG POSTALIGN_VERSION=0.3.2
 RUN pip install --no-cache-dir --only-binary post-align post-align==${POSTALIGN_VERSION}
 
 # Stage 2: Build minimap2 (prebuilt for amd64, source build for arm64)
